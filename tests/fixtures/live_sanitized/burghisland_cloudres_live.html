@@ -1,0 +1,3018 @@
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    
+
+
+
+        <!-- Google Tag Manager -->
+        <script>
+            (function(w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({
+                    'gtm.start':
+                        new Date().getTime(),
+                    event: 'gtm.js'
+                });
+                const f = d.getElementsByTagName(s)[0];
+                const j = d.createElement(s);
+                const dl = l !== 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-REDACTED');
+        </script>
+        <!-- End Google Tag Manager -->
+
+
+        <!-- Global Site Tag (gtag.js) - GA4 -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-REDACTED"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-REDACTED');
+        </script>
+
+        <!-- Facebook Pixel Code -->
+        <script>
+            ! function (f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function () {
+                    n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                };
+                if (!f._fbq) f._fbq = n;
+                n.push = n;
+                n.loaded = !0;
+                n.version = '2.0';
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s)
+            }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '6111482735586344');
+            fbq('track', 'PageView');
+        </script>
+        <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=6111482735586344&ev=PageView&noscript=1" /></noscript>
+
+
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="/img/2498/favicon.ico" rel="shortcut icon" id="favicon" type="image/x-icon" />
+
+    <link href="/Content/reset.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" rel="stylesheet" integrity="sha384-esnPbY6pGdWGDRkW6F6bz36U3uWswJ65URoyq3FTe3D5eDjdtcewAAslO0I9dsCe" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/Content/bootstrap.css">
+
+    
+
+    
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2021.3.1207/styles/kendo.common-material.min.css" integrity="sha384-E7zIXKeDspEI8eCCRxth1yCwLHLfaGeNAFzKXbbW3AjDZx0D1gpFXXlsbZIlJTR0" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/2021.3.1207/styles/kendo.material.min.css" integrity="sha384-YbRCuu5flJ3ixtY7OwX7biF07ag7mskEvFeVSnKQD8bD2ALnyVoJoSNUfaJuOuvD" crossorigin="anonymous">
+    <link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.3/themes/south-street/jquery-ui.css" rel="stylesheet" integrity="sha384-p/FPnfCUkoDRNjfk3eCluZhRghe8bv2scgRThfyhvTpU1ON54F7hLtMvSfYiPsuK" crossorigin="anonymous">
+    <link href="/Content/sm/sm-core-css.css" rel="stylesheet" />
+    <link href="/Content/sm/sm-blue/sm-blue.css" rel="stylesheet" />
+    <link href="/Content/Site.css" rel="stylesheet" />
+    <link href="/Content/NewEngine.css" rel="stylesheet" />
+        <link href="/Content/advanced-calendar.css" rel="stylesheet" />
+        <script src="/Scripts/advanced-calendar.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13" integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
+
+    <script src="/Scripts/user-analytics.js"></script>
+
+    <script src="/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
+    <script src="https://kendo.cdn.telerik.com/2021.3.1207/js/kendo.all.min.js" integrity="sha384-KcglrDFT/NIYKIKtV5Eo8c38Bel7VnLWHagIUeaNxAVmI66/aVh0B5KOutmYX5XY" crossorigin="anonymous"></script>
+    <script src="https://kendo.cdn.telerik.com/2021.3.1207/js/kendo.aspnetmvc.min.js" integrity="sha384-bvKVulo5kKRXkIKHu8i9hoTWSQixjICPVI9Oe5T/8cX5CMflfTqqo8j0FWBiQ6v9" crossorigin="anonymous"></script>
+    <script src="https://kendo.cdn.telerik.com/2021.3.1207/js/jszip.min.js" integrity="sha384-/uIBVG1oH4Tb9OcLLxfroAlKUcnoOIEjpv8jPC8YM4QzWRTuc9/VSQdrs+iFkWN1" crossorigin="anonymous"></script>
+
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.3/jquery-ui.min.js" integrity="sha384-oVpH0DXO9nadZxTmPSQo3YwWqfN/Up9aRDHCxLrw8A2LjkFNcM/XILw4KGMaL95z" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js" integrity="sha384-MI/QivrbkVVJ89UOOdqJK/w6TLx0MllO/LsQi9KvvJFuRHGbYtsBvbGSM8JHKCS0" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/33aa0bd64e.js" crossorigin="anonymous"></script>
+    <script src="/Scripts/sm/jquery.smartmenus.min.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.min.css" integrity="sha384-dCW5imOdApH6OwpFau8cZNKjqVbJYnCA5q+8YsMYP3XwXKsV6Jfz1u6MZLnXaBsS" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25" integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2" crossorigin="anonymous"></script>
+    <script src="/Scripts/js.cookie.js"></script>
+    <script src="/Scripts/hart.js?v=49"></script>
+    <script src="/Scripts/WBE.js?v=49"></script>
+    <script src="https://kendo.cdn.telerik.com/2021.3.1207/js/cultures/kendo.culture.en-GB.min.js" integrity="sha384-zayJsOxZkgBILzfm4Bq/ARyW+5LRAmCAeJJ+rppHi7SoZgQqJUQjlx9n8f+WK3sm" crossorigin="anonymous"></script>
+    <script src="/Scripts/moment.js"></script>
+    <title>Burgh Island</title>
+
+
+<script>
+
+
+        function openReadMore() {
+            let timeout = 0;
+            if ('0' != '')
+                timeout = 0;
+
+            if (timeout > 0) {
+                setTimeout(function() {
+                    readMore();
+                }, timeout
+                );
+            }
+        };
+
+        function UpdateCart() {
+            const cartID = GetCart();
+            if (cartID > 0) {
+                $.ajax({
+                async: true,
+                    url: "/BookHotel/GetCartSummary",
+                    data: { cartID: cartID, hotelID: $("#hotelID").val(), unitID: $("#unitID").val(), productID: $("#productID").val(), viewID: $("#viewID").val() },
+                    success: function(cart) {
+                        $(".cartSummary").html(cart);
+                    }
+                });
+    }
+        }
+
+        function getMaxCartIndex() {
+            const cartID = GetCart();
+            $.ajax({
+                async: false,
+                url: "/BookHotel/GetCartIndex",
+                data: { cartID: cartID },
+                success: function(index) {
+                    $("#cartIndex").val(index);
+                }
+            });
+        }
+
+        function convertDateFromString(date) {
+            const parts = date.split("/");
+            return new Date(parts[2], parts[1] - 1, parts[0]);
+        }
+
+        var monthlyRates = [];
+        var arrivalDates = [];
+        $(document).ready(function() {
+            //$("#rooms").val(1);
+            cartID = 0;
+            if ('0' !== '' && '0' != '0') {
+                cartID = 0;
+                CreateCart(cartID);
+            }
+            else {
+                ClearCart();
+                CreateCart(0);
+            }
+
+            const hotelID = $("#hotelID").val();
+            const unitID = $("#unitID").val();
+            const payMsg = '';
+            let dialogSent = false;
+            if (cartID > 0) {
+                $.ajax({
+                    url: "/BookHotel/CheckBookingCart",
+                    data: { cartID: cartID },
+                    success: function(cartValue) {
+
+                        if (cartValue > 0) {
+
+                            $.ajax({
+                                async: true,
+                                url: "/BookHotel/GetExistingCart",
+                                data: { cartID: cartID, hotelID: hotelID, unitID: unitID },
+                                success: function(response) {
+
+                                    if (payMsg !== "") {
+                                        response = payMsg + "</br></br>" + response;
+                                    }
+
+                                    dialogSent = true;
+                                    Swal.fire({
+                                        html: response, // Use 'html' to support formatted content
+                                        showCloseButton: true,
+                                        allowEscapeKey: true, // Allows closing with the ESC key
+                                        confirmButtonText: "Resume",
+                                        cancelButtonText: "Start over",
+                                        cancelButtonColor: "#6c757d", // Bootstrap 'btn-outline-secondary' color
+                                        confirmButtonColor: "#007bff"  // Bootstrap 'btn-outline-primary' color
+                                    }).then((result) => {
+                                        if (result.dismiss === Swal.DismissReason.cancel) {
+                                            $.ajax({
+                                                url: "/BookHotel/ClearCart",
+                                                data: { cartID: cartID },
+                                                success: function () {
+                                                    $("#rateID").val(0);
+                                                    $("#typeID").val(0);
+                                                    openReadMore();
+                                                },
+                                                error: function () {
+                                                    Swal.fire({
+                                                        title: "Error",
+                                                        text: "An error occurred while trying to clear the cart. Please try again.",
+                                                        icon: "error",
+                                                        confirmButtonText: "OK"
+                                                    });
+                                                }
+                                            });
+                                        } else {
+                                            $("#productContainer").hide();
+                                            $("#childContainer").hide();
+                                            $(".active").removeClass("active").addClass("done").next().addClass("active");
+                                            $.ajax({
+                                                url: "/BookHotel/CustomiseStay",
+                                                data: {
+                                                    hotelID: hotelID,
+                                                    cartID: cartID,
+                                                    cartIndex: 0,
+                                                    groupID: $("#groupID").val(),
+                                                    unitID: $("#unitID").val(),
+                                                    productID: $("#productID").val()
+                                                },
+                                                async: true,
+                                                success: function (data) {
+                                                    if (data.trim().length > 0 && data.length > 20) {
+                                                        $("#noExtras").val(0);
+                                                        $("#dateInformationContainer").css("display", "grid");
+                                                        $(".child3Parent1").hide();
+                                                        UpdateCart();
+                                                        $("#customiseStay").html(data).show();
+                                                    }
+                                                },
+                                                error: function () {
+                                                    noExtras();
+                                                    skipExtras(0, 0);
+                                                }
+                                            });
+                                        }
+                                    });
+
+                                }
+                            });
+
+                        }
+                    },
+                    error: function() {
+                        Swal.fire({
+                            title: "Error",
+                            text: "An error occurred. Please try making your selection again.",
+                            icon: "error",
+                            confirmButtonText: "OK"
+                        });
+
+                    }
+                });
+            } else {
+                openReadMore();
+            }
+
+            if (!dialogSent) {
+                if (payMsg != '') {
+                    Swal.fire({
+                        text: payMsg,
+                        icon: "info",
+                        confirmButtonText: "OK"
+                    });
+                }
+            }
+
+            $("#adults").val(2);
+            $("#children").val(0);
+
+
+
+            if ($("#configuredRooms").val() == 1) {
+                $(".addRooms").hide();
+            }
+
+            dataLayer.push({
+                'event': 'VirtualPageView',
+                'HotelID': hotelID,
+                'VirtualPage': '/booking-engine/check-availability'
+            });
+        });
+
+        function noExtras() {
+            $(".active").removeClass("active").addClass("done").next().addClass("active");
+            $("#noExtras").val(1);
+        }
+
+        function errorSwal(title, message) {
+            Swal.fire({
+                title: title,
+                html: message,
+                icon: "error",
+                confirmButtonText: "OK",
+                allowOutsideClick: true,
+                allowEscapeKey: true
+            });
+
+        }
+
+        function checkInclusives(nextRoom) {
+
+            $.ajax({
+                async: true,
+                url: "/BookHotel/CheckInclusives",
+                data: { cartID: GetCart(), cartIndex: $("#cartIndex").val(), unitID: $("#unitID").val() },
+                success: function (response) {
+
+                    if (response == 0) {
+                        if (nextRoom > 0) {
+                            $(".checkoutExtras").html(`ADD NEXT ROOM <i class='fas fa-arrow-alt-right' aria-hidden='true'></i>`);
+                        }
+                        else {
+                            $(".checkoutExtras").html('GO TO CHECKOUT <i class="fas fa-arrow-alt-right" aria-hidden="true"></i>');
+                        }
+
+                        Swal.fire({
+                            title: "Missing Extra Items",
+                            text: "You have not added all of the items that are included with the selected package. Please ensure you have added all included options before proceeding.",
+                            icon: "warning",
+                            showCloseButton: true
+                        });
+
+                    }
+                    else if (response > 0) {
+                        if (nextRoom == 1) {
+                            addNextRoom();
+
+                            $(".checkoutExtras").html(`ADD NEXT ROOM <i class='fas fa-arrow-alt-right' aria-hidden='true'></i>`);
+
+                        }
+                        else {
+                            skipExtras(0, 0);
+                            $(".checkoutExtras").html('GO TO CHECKOUT <i class="fas fa-arrow-alt-right" aria-hidden="true"></i>');
+
+                        }
+                    }
+                    else {
+                        $(".checkoutExtras").html('GO TO CHECKOUT <i class="fas fa-arrow-alt-right" aria-hidden="true"></i>');
+
+                        errorSwal("Error", "An error occurred whilst checking your cart. Please try proceding to checkout again. If it continues, please refresh your browser.");
+                    }
+                },
+                error: function (r) {
+                    $(".checkoutExtras").html('GO TO CHECKOUT <i class="fas fa-arrow-alt-right" aria-hidden="true"></i>');
+
+                    errorSwal("Error", "An error occurred whilst checking your cart. Please try proceding to checkout again. If it continues, please refresh your browser.");
+
+                }
+            });
+
+        }
+
+        function skipExtras(checkIncluded, nextRoom) {
+
+            if (checkIncluded == 0) {
+                $(".child3").hide();
+                $("#customiseStay").hide();
+                $(".active").removeClass("active").addClass("done").next().addClass("active");
+
+                getCheckout();
+                return
+            }
+
+            if (checkIncluded == 1) {
+                checkInclusives(nextRoom);
+            }
+        }
+
+        function getCheckout() {
+            $.ajax({
+                url: "/BookHotel/Checkout",
+                data: {
+                    hotelID: $("#hotelID").val(), cartID: GetCart(), unitID: $("#unitID").val(), productID: $("#productID").val(), guestID: '0', fromApp: '0' },
+                method: "POST",
+                async: false,
+                success: function (response) {
+                    $("#checkout").html(response);
+                    $('html, body').animate({
+                        scrollTop: 0
+                    }, 1000);
+                },
+                error: function () {
+                    Swal.fire({
+                        title: "Warning",
+                        html: "Our systems are not responding at the moment! Please try again later! <br /><br /> <small>ERRCODE: CHO</small>",
+                        icon: "warning",
+                        confirmButtonText: "OK",
+                        confirmButtonColor: "#dc3545"
+                    });
+                }
+            });
+        }
+
+        function backToRates() {
+            $("#customiseStay").hide();
+            $("#rates").show();
+            $(".active").removeClass("active").prev().removeClass("done").addClass("active");
+
+            showRatesContinue = true;
+            searchRates();
+        }
+
+        function deleteFromCart(item) {
+            let id = item.id;
+
+            $.ajax({
+                async: true,
+                url: "/BookHotel/DeleteCartItem",
+                data: { dummy_id: id, hotelID: $("#hotelID").val() },
+                closeButton: true,
+                success: function (r) {
+                    Swal.fire({
+                        title: "Item Removed",
+                        text: "The item has been removed from your booking.",
+                        icon: "info",
+                        showCloseButton: true
+                    });
+
+
+                    $("#cartIndex").val(r);
+
+                    UpdateCart();
+                    refreshCheckoutCart();
+                },
+                error: function () {
+                    errorSwal("Error", "An error occured while trying to remove the item. Please try again");
+                }
+            });
+        }
+
+        function refreshCheckoutCart() {
+            $.ajax({
+                url: "/BookHotel/GetCheckoutCart",
+                async: true,
+                data: { cartID: GetCart(), hotelID: $("#hotelID").val(), unitID: $("#unitID").val() },
+                success: function (r) {
+                    $("#stayInfo").html(r);
+                }
+            });
+        }
+
+        function clearCartRestart(item) {
+            var cartID = GetCart();
+            if (cartID > 0) {
+
+                if ($("#roomsInCart").val() > 1) {
+                    deleteFromCart(item);
+                    $("#roomsInCart").val(parseInt($("#roomsInCart").val()) - 1);
+                    return;
+                }
+
+                $.ajax({
+                    url: "/BookHotel/ClearCart",
+                    async: false,
+                    data: { cartID: cartID },
+                    success: function (response) {
+                        ClearCart();
+                        window.location.reload();
+                    }
+                });
+            }
+        }
+
+        function debounce(func, delay) {
+            let timer;
+            return function (...args) {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    func.apply(this, args);
+                }, delay);
+            };
+        }
+
+        function FetchRates(firstDate, lastDate) {
+
+            let firstDateStr = "";
+            let lastDateStr = "";
+
+            if (firstDate && lastDate) {
+                firstDateStr = convertDate(firstDate, false);
+                lastDateStr = convertDate(lastDate, false);
+            }
+
+            $.ajax("/BookHotel/MonthCalendarRates",
+                {
+                    async: false,
+                    data: {
+                        hotelID: $("#hotelID").val(),
+                        productID: $("#productID").val(),
+                        rateID: $("#defaultrateID").val(),
+                        unitID: $("#unitID").val(),
+                        typeID: $("#defaulttypeID").val(),
+                        hideCode: $("#hideCode").val(),
+                        adults: $("#adults").val(),
+                        firstDate: firstDateStr,
+                        lastDate: lastDateStr
+                    },
+                    success: function(r) {
+                        monthlyRates = r.data;
+                    }
+                });
+        }
+
+        function GetArrivalDates() {
+            $.ajax("/BookHotel/GetPackageArrivalDates",
+                {
+                    async: false,
+                    data: {
+                        hotelID: $("#hotelID").val(),
+                        productID: $("#productID").val(),
+                        typeID: $("#typeID").val()
+                    },
+                    success: function(data) {
+                        const datesObject = data;
+
+                        datesObject.forEach(t => t.on_date = new Date(t.on_date));
+                        datesObject.forEach(ds => ds.on_date = (ds.on_date.getMonth() + '/' + ds.on_date.getDate() + '/' + ds.on_date.getYear()))
+
+                        arrivalDates = datesObject;
+                    }
+                });
+        }
+
+        function toggleCalendar() {
+            $("#calendar").toggle();
+        }
+
+        var showRatesContinue = false;
+
+        function searchRates() {
+
+            $("#dateInformationContainer").css("display", "grid");
+            $(".child3Parent1").hide();
+            const arrivalDate = convertDateFromString($("#arrival").val());
+            const departDate = convertDateFromString($("#departure").val());
+
+            $(".arrivalDate").text(moment(arrivalDate).format("ddd DD MMM"));
+            $(".departDate").text(moment(departDate).format("ddd DD MMM"));
+
+            $(".stay").text($("#nights").val() + " Night Stay");
+            const adults = $("#adultsCount").val() == 1 ? "1 ADULT" : $("#adultsCount").val() + " ADULTS";
+            const children = $("#childCount").val() == 1 ? "1 CHILD" : $("#childCount").val() + " CHILDREN";
+            const room = $("#rooms").val() == 1 ? "1 ROOM" : $("#rooms").val() + " ROOMS";
+
+            $(".adultNo").text(adults);
+                $(".childNo").text(children);
+            $(".roomNo").text(room);
+
+            $("#childContainer").hide();
+            $("#ratesPlaceholder").show();
+
+            $("#getRooms").submit();
+
+            const arrival = JsDate($("#arrival").val());
+            const departure = JsDate($("#departure").val());
+
+            const a = moment(arrival);
+            const now = moment(new Date());
+
+            const daysToCheckIn = a.diff(now, 'days');
+
+            dataLayer.push({
+                'event': 'VirtualPageView',
+                'HotelID': $("#hotelID").val(),
+                'VirtualPage': '/booking-engine/availability-results',
+                'check_in_date': moment(arrival).format("YYYY-MM-DD"),
+                'check_out_date': moment(departure).format("YYYY-MM-DD"),
+                'days_to_check_in': daysToCheckIn,
+                'rooms': $("#rooms").val(),
+                'stay_length': $("#nights").val(),
+                'adults': $("#adults").val(),
+                'children': $("#children").val()
+            });
+
+        }
+
+        function changeInfo() {
+
+            Swal.fire({
+                title: "Start Over?",
+                text: "Are you sure you want to start over? This will clear everything currently in your booking.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Yes",
+                cancelButtonText: "No",
+                confirmButtonColor: "#007bff",
+                cancelButtonColor: "#6c757d"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var cartID = GetCart();
+                    if (cartID > 0) {
+                        $.ajax({
+                            url: "/BookHotel/ClearCart",
+                            async: false,
+                            data: { cartID: cartID }
+                        });
+                    }
+                    ClearCart();
+                    window.location.replace("/BookHotel/Index");
+                }
+            });
+
+        }
+
+        function toggleSearch(disable) {
+            $("#search").prop('disabled', disable);
+/*            $(".promo").toggle(!disable);*/
+            updateRoomGuests();
+
+            if (disable === false) {
+                if (window.matchMedia('screen and (max-width: 768px)').matches) {
+                    $('html, body').animate({
+                        scrollTop: $("#search").offset().top
+                    }, 1000);
+                }
+
+                return;
+            }
+
+        }
+
+        function CalculateCart() {
+            $.ajax({
+                url: "/BookHotel/Cart",
+                data: { hotelID: $("#hotelID").val(), cartID: GetCart() },
+                async: false,
+                success: function (response) {
+                    if (response.trim().length > 0) {
+                        $("#cart").html(response);
+                    }
+                },
+                error: function () {
+                    errorSwal("Warning", "Our systems are not responding at the moment! Please try again later!");
+
+                }
+            });
+        }
+
+        function readMore() {
+            $.ajax({
+                type: 'GET',
+                url: '/BookHotel/GetSummaryText',
+                data: { hotelID: $("#hotelID").val(), unitID: $("#unitID").val(), productID: $("#productID").val() },
+                success: function(text) {
+                    Swal.fire({
+                        html: text,
+                        showCloseButton: true,
+                        allowEscapeKey: true,
+                        confirmButtonText: 'Close',
+                        customClass: {
+                            confirmButton: 'btn btn-secondary-outline'
+                        }
+                    });
+
+                }
+            });
+        };
+
+        function showPromo() {
+            $("#codeCheck").show();
+            $(".promo").children("a").hide();
+            $(".promo").css("margin", 0).css("padding", "10px");
+        }
+
+        function checkCode() {
+            const code = $("#discCode").val();
+
+            return $.ajax({
+                url: "/BookHotel/CheckCode",
+                data: {
+                    code,
+                    hotelID: $("#hotelID").val(),
+                    unitID: $("#unitID").val(),
+                    arrival: $("#arrival").val(),
+                    depart: $("#departure").val()
+                }
+            }).done(function (data) {
+                if (data.isPromo) {
+                    $("#codeValidation").text(`'${code}' has been applied successfully!`).css("color", "green");
+                    $("#promoCode").val(code);
+
+                    let msg = `${code} - ${Math.round(data.discount)}% discount has been applied`;
+                    if (!data.isPercent) {
+                        msg = `${code} - discount has been applied`;
+                    }
+                    $("#discountAmount").val(msg);
+                }
+                else if (data.isHide) {
+                    $("#codeValidation").text(`'${code}' has been applied successfully!`).css("color", "green");
+                    $("#hideCode").val(code);
+
+                    bbb(data.start, data.pax);
+                }
+                else if (data.isEvent) {
+                    Swal.fire({
+                        title: `${data.eventName}`,
+                        html: `You are about to view available rooms for <strong>${data.eventName}</strong>. <br/><br/>If this doesn't look right, click cancel and check your code.`,
+                        confirmButtonText: "Continue",
+                        cancelButtonText: "Cancel"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+
+                            let roomCount = $("#rooms").val();
+                            if (roomCount > 1) {
+                                while (roomCount > 1) {
+                                    removeLastRow();
+                                    roomCount--;
+                                }
+
+                                roomCount = 1;
+                                let roomText = `${roomCount} Room`;
+
+                                $("#roomCount").text(roomText);
+
+                                $("#rooms").val(roomCount);
+                                $("#adults").trigger("onchange");
+                            }
+
+                            $(".addRooms").hide();
+                            $(".addRoom").hide();
+                            $("#defaultConfiguredRooms").val(1);
+
+                            $("#eventCode").val(code);
+                            $("#eventID").val(data.eventId);
+                            $("#eventType").val(data.eventType);
+
+                            $("#codeValidation").text(`You are searching for rooms available for ${data.eventName}`).css("color", "green");
+                            $("#discountAmount").val(`Showing rates for <strong>${data.eventName}</strong>`);
+                            bbb(data.start, 2);
+                        }
+                    });
+
+                }
+                else {
+                    $("#codeValidation").text(`'${code}' is not valid. If you are entering a promotional code, please ensure you select a date range first.`).css("color", "red");
+                    $("#discountAmount").val("");
+                    $("#promoCode").val("");
+                    $("#hideCode").val("");
+                    $("#eventCode").val("");
+                    $("#eventID").val(0);
+                    $("#eventType").val("");
+
+                    let configuredRooms = $("#configuredRooms").val();
+                    if (configuredRooms > 1) {
+                        $("#addRoomSelect").show();
+                    }
+                }
+            });
+        }
+
+    function loadProduct(item) {
+        console.log(item);
+            const productId = item.id;
+            const logoUrl = item.getAttribute("data-logo");
+
+            $("#defaultproductID").val(productId);
+            $("#productID").val(productId);
+
+            if (logoUrl && logoUrl != '') {
+                $("#hotelLogo").attr('src', logoUrl);
+            }
+
+            hotelID = document.getElementById("hotelID").value;
+            unitID = document.getElementById("unitID").value;
+
+            if (hotelID == 2482) {
+                const heroImage = document.querySelector(".hero-image");
+                //if (productId == 80) {
+                //    heroImage.style.backgroundImage = "url('https://cloud-reservations.net/img/2482/Hero Image.jpg')";
+                //}
+                //else
+                if (productId == 81) {
+                    heroImage.style.backgroundImage = "url('https://cloud-reservations.net/img/2482/KnightsEntryImage.png')";
+                    const phoneEl = document.getElementById("contactPhone");
+                    phoneEl.innerHTML = "01926 453911";
+                }
+            }
+
+            refreshCalendar(productId);
+
+            fetch(`/BookHotel/GetProductColours/${hotelID}/${unitID}/${productId}`)
+                .then(res => res.json())
+                .then(data => {
+                    let colours = data.colours;
+
+                    if (data.colours && data.colours.length > 0) {
+                        colours.forEach(colour => {
+                            document.documentElement.style.setProperty(`--${colour.Name}`, colour.Value);
+                        });
+                    }
+
+                    $("#productContainer").hide();
+                    $("#childContainer").show();
+                })
+                .catch(err => console.error("Failed to load colours:", err));
+
+        }
+
+        function backToStart() {
+            $("#rateID").val(0);
+            $("#typeID").val(0);
+            window.location.replace("/BookHotel/Index");
+        }
+
+        function removeLastRow() {
+            const elements = document.getElementsByClassName("additional");
+            const rowToRemove = elements[elements.length - 1];
+            rowToRemove.remove();
+
+            $("#addRoomSelect").show();
+        }
+
+        function removeRoom() {
+
+        }
+
+        function addRoomSelection() {
+            const rooms = parseInt($("#rooms").val());
+            let roomCount = rooms + 1;
+            $("#roomCount").text(`${roomCount} Rooms`);
+
+            $("#rooms").val(roomCount);
+
+
+            if (roomCount == $("#configuredRooms").val()) {
+                $("#addRoomSelect").hide();
+            }
+
+            let container = document.getElementById("guestSelectContainer");
+
+            let guestSelect = document.createElement("div");
+            guestSelect.className = "guestSelect additional";
+
+            let roomNumber = document.createElement("div");
+            roomNumber.className = "roomNumber";
+
+            let removeIcon = document.createElement("i");
+            removeIcon.className = "fal fa-trash-alt icon-shake-hover roomDelete";
+            removeIcon.onclick = function () {
+                let roomCount = $("#rooms").val();
+                if (roomCount > 1) {
+                    removeLastRow();
+
+                    roomCount = roomCount - 1;
+                    let roomText = `${roomCount} Rooms`;
+
+                    if (roomCount === 1)
+                        roomText = "1 Room";
+
+                    $("#roomCount").text(roomText);
+
+                    $("#rooms").val(roomCount);
+                    $("#adults").trigger("onchange");
+                }
+            };
+
+            //let hoverIcon = document.createElement("i");
+            //hoverIcon.className = "fal fa-trash-alt icon-hover";
+
+
+            roomNumber.innerText = `Room ${roomCount} `;
+
+            roomNumber.appendChild(removeIcon);
+/*            icons.appendChild(hoverIcon);*/
+
+
+            /**************************************************************/
+            /*                 Adult Selection Div                        */
+            /**************************************************************/
+
+            let adults = document.createElement("div");
+            adults.className = "adults";
+
+            let adultSelect = document.createElement("select");
+            adultSelect.className = "form-control selectBorder adultsCount guests";
+            adultSelect.id = `adults${roomCount}`;
+            adultSelect.onchange = function() {
+                updateAndRefreshCalendar();
+            }
+
+            for (let i = 1; i <= 4; i++) {
+                let option = document.createElement("option");
+                option.value = i;
+                option.innerHTML = i;
+                adultSelect.appendChild(option);
+            }
+
+            adults.appendChild(adultSelect);
+
+            guestSelect.appendChild(roomNumber);
+            guestSelect.appendChild(adults);
+
+            /**************************************************************/
+            /*                 Children Selection Div                     */
+            /**************************************************************/
+            if (2 > 0) {
+                let children = document.createElement("div");
+                children.className = "children";
+
+                let childrenSelect = document.createElement("select");
+                childrenSelect.className = "form-control selectBorder childCount guests";
+                childrenSelect.id = `children${roomCount}`;
+                childrenSelect.onchange = function() {
+                    updateAndRefreshCalendar();
+                }
+
+                for (let i = 0; i <= 2; i++) {
+                    let option = document.createElement("option");
+                    option.value = i;
+                    option.innerHTML = i;
+                    childrenSelect.appendChild(option);
+                }
+
+                children.appendChild(childrenSelect);
+
+                guestSelect.appendChild(children);
+            }
+
+            container.appendChild(guestSelect);
+            $(`#adults${roomCount}`).val(2);
+
+            updateRoomGuests();
+        }
+
+        function updateAndRefreshCalendar() {
+            updateRoomGuests();
+            refreshCalendar();
+        }
+
+        function updateRoomGuests() {
+            const guests = document.getElementsByClassName("guests");
+            let guestCount = 0;
+            for (let i = 0; i < guests.length; i++) {
+                guestCount += parseInt(guests[i].value);
+            }
+
+            const adults = document.getElementsByClassName("adultsCount");
+            let adultCount = 0;
+            for (let a = 0; a < adults.length; a++) {
+                adultCount += parseInt(adults[a].value);
+            }
+
+            $("#adultsCount").val(adultCount);
+
+            const children = document.getElementsByClassName("childCount");
+            let childCount = 0;
+            for (let c = 0; c < children.length; c++) {
+                childCount += parseInt(children[c].value);
+            }
+
+            $("#childCount").val(childCount);
+
+            let guestText = `${guestCount} Guests`;
+
+            if (guestCount === 1)
+                guestText = "1 Guest";
+
+            document.getElementById("guestCount").innerText = guestText;
+        }
+
+        function refreshCalendar(productID = -1) {
+            const calendar = document.getElementById('calendar-container').AdvancedCalendar
+            if (calendar) {
+
+                if (productID > 0) {
+                    calendar.productID = productID;
+                }
+
+                calendar.refresh();
+            }
+        }
+
+        function dueNow() {
+            //$.ajax({
+            //    url: "/BookHotel/DeterminePrepaymentAmount",
+            //    data: { cartID: GetCart() },
+            //    async: true,
+            //    success: function(amount) {
+            //        $("#dueNow").text(amount);
+            //    },
+            //    error: function () {
+            //        errorSwal("Warning", "Our systems are not responding at the moment! Please try again later! <br /><br /> <small>ERRCODE: DPA</small>");
+            //    }
+            //});
+        }
+</script>
+
+    <style>
+        :root {
+
+        --rate-colour: #748a96;
+        --rate-text: #FFFFFF;
+
+        --date-background: #bd8d27;
+        --date-background-a0: #bd8d27A0;
+        --date-background-a9: #bd8d27A9;
+        --date-border: #ffffff;
+
+        --header-colour: #ffffff;
+        --header-text: #52575b;
+
+        --background-colour: #748a96;
+        --background-colour-cc: #748a96CC;
+        --font-colour: #ffffff;
+
+        --progress-inactive-colour: #b4c5ce;
+        --progress-track-background: #748a96;
+        --progress-track-colour: #ffffff;
+        --progress-track-border: #748a96;
+
+        --change-btn-bg: #bd8d27;
+        --change-btn-colour: #ffffff;
+
+        --change-btn-hover: #d1b468;
+        --change-btn-hover-text: #52575b;
+
+        --search-btn-bg: #bd8d27;
+        --search-btn-colour: #ffffff;
+
+        --search-btn-hover: #d1b468;
+        --search-btn-hover-text: #52575b;
+
+        --rate-room-select-background: #bd8d27;
+        --rate-room-select-colour: #ffffff;
+
+        --rate-room-select-hover: #d1b468;
+        --rate-room-select-hover-text: #52575b;
+
+        --radius: 4px;
+    }
+
+        button, span, input, select {
+            border-radius: var(--radius);
+        }
+
+        .calendar-error {
+            padding: 1rem;
+            border: 1px solid darkred;
+            background-color: lightcoral;
+            text-align: center;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .calendar-header, .calendar-footer, .month-year, .calendar-header button {
+            background-color: var(--rate-colour) !important;
+            color: var(--rate-text) !important;
+        }
+
+        .calendar-dates .selected, .calendar-dates .no-arrival, .calendar-dates .checkin-only {
+            background-color: var(--date-background) !important;
+            color: var(--date-border) !important;
+        }
+
+        .calendar-dates .range, .hover {
+            background-color: var(--date-background-a0) !important;
+            color: var(--date-border) !important;
+        }
+
+        .calendar-dates div:hover:not(.selected):not(.small-text) {
+            background-color: var(--date-background-a9) !important;
+            color: var(--date-border) !important;
+        }
+
+        .info-tooltip {
+            border: 1px solid var(--date-border) !important;
+            background-color: var(--date-background) !important;
+            color: var(--date-border) !important;
+        }
+        /****************************************
+         *       PROGRESS TRACKER CLASSES       *
+         ****************************************/
+        ol.progress-tracker[data-steps="3"] li {
+            width: 33%;
+        }
+
+        .progress-tracker {
+            width: 100%;
+            list-style: none;
+            list-style-image: none;
+            margin: 20px 0 20px 0;
+            padding: 0;
+        }
+
+        .progress-tracker li {
+            float: left;
+            text-align: center;
+            position: relative;
+        }
+
+        .progress-tracker .name {
+            display: none;
+        }
+
+        .progress-tracker .step {
+            color: black;
+            border: 2px solid var(--progress-inactive-colour);
+            background-color: var(--progress-inactive-colour);
+            border-radius: 50%;
+            line-height: 1.2;
+            width: 1.2em;
+            height: 1.2em;
+            display: inline-block;
+            z-index: 0;
+            box-sizing: unset;
+        }
+
+        .progress-tracker .step span {
+            opacity: 0.3;
+        }
+
+        .progress-tracker .active .name,
+        .progress-tracker .active .step span {
+            opacity: 1;
+        }
+
+        .progress-tracker .step:before {
+            content: "";
+            display: block;
+            background-color: silver;
+            height: 0.4em;
+            width: 50%;
+            position: absolute;
+            bottom: 0.6em;
+            left: 0;
+            z-index: -1;
+        }
+
+        .progress-tracker .step:after {
+            content: "";
+            display: block;
+            background-color: silver;
+            height: 0.4em;
+            width: 50%;
+            position: absolute;
+            bottom: 0.6em;
+            right: 0;
+            z-index: -1;
+        }
+
+        .progress-tracker li:first-of-type .step:before {
+            display: none;
+        }
+
+        .progress-tracker li:last-of-type .step:after {
+            display: none;
+        }
+
+        .progress-tracker .done .step,
+        .progress-tracker .done .step:before,
+        .progress-tracker .done .step:after,
+        .progress-tracker .active .step,
+        .progress-tracker .active .step:before {
+            background-color: var(--progress-track-background);
+            color: var(--progress-track-colour);
+        }
+
+        .progress-tracker .active .step {
+            border: 2px solid var(--progress-track-border);
+        }
+
+        /****************************************
+         *          CSS GRID CLASSES            *
+         ****************************************/
+
+        #parent {
+            display: grid;
+            grid-template-columns: auto;
+        }
+
+        .child1{
+            cursor: pointer;
+        }
+
+        .child2Parent1 {
+            display: grid;
+            grid-template-columns: auto;
+        }
+
+        .child3Parent1 {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .child4Parent1 {
+            display: grid;
+        }
+
+        .child5parent1 {
+            display: grid;
+
+            padding: 10px;
+        }
+
+        .dateInformation {
+            display: grid;
+            grid-template-columns: repeat(4, auto);
+            grid-template-rows: repeat(4, auto);
+            grid-template-areas:
+                               "arrival arrivalFrom arrivalDate ."
+                               "depart departFrom departDate stay"
+                               "changeInfo changeInfo . ."
+                               "roomNo adultNo adultNo childNo";
+
+            padding: 10px 0;
+            grid-row-gap: 10px;
+        }
+
+        .check-in {
+            grid-area: arrival;
+            font-weight: bold;
+            font-size: small;
+        }
+
+        .arrivalTime {
+            grid-area: arrivalFrom;
+            font-size: small;
+        }
+
+        .arrivalDate {
+            grid-area: arrivalDate;
+            font-weight: 600;
+            font-size: small;
+            text-transform: uppercase;
+        }
+
+        .check-out {
+            grid-area: depart;
+            font-weight: bold;
+            font-size: small;
+        }
+
+        .departTime {
+            grid-area: departFrom;
+            font-size: small;
+        }
+
+        .roomNo {
+            grid-area: roomNo;
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+            text-align: right;
+        }
+
+        .adultNo {
+            grid-area: adultNo;
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+            text-align: center;
+        }
+
+        .childNo {
+            grid-area: childNo;
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+            text-align: left;
+        }
+
+        .changeInfo {
+            grid-area: changeInfo
+        }
+
+        .departDate {
+            grid-area: departDate;
+            font-weight: 600;
+            font-size: small;
+            text-transform: uppercase;
+        }
+
+        .stay {
+            grid-area: stay;
+            font-size: small;
+            font-weight: lighter;
+        }
+
+        .occupancyInfo {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+            text-align: center;
+            padding: 5px;
+            margin: 10px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: auto;
+            grid-auto-rows: 250px;
+        }
+
+        .rateDetails {
+            display: grid;
+            grid-template-columns: auto;
+            grid-row-gap: 10px;
+        }
+
+        .extras {
+            display: grid;
+            grid-template-columns: auto;
+        }
+
+        #productContainer {
+            display: grid;
+            justify-content: center;
+        }
+
+        .productGrid {
+            display: grid;
+            grid-template-columns: auto;
+            grid-column-gap: 5px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        #productContainerGrid {
+            display: grid;
+            grid-template-columns: auto;
+            grid-row-gap: 15px;
+            padding-top: 15px;
+        }
+
+        .roomsOccupancyContainer {
+            display: grid;
+            padding: 0 1.4rem;
+        }
+
+        .roomsOccupancy {
+            display: grid;
+            grid-row: 2;
+            grid-column: span 2;
+            padding: 10px;
+            border-radius: 2px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), 0px 0px 10px 0px rgba(0, 0, 0, 0.22);
+        }
+
+        .guestSelect {
+            display: grid;
+            grid-template-columns: 5rem auto auto;
+            grid-row-gap: 5px;
+            grid-column-gap: 10px;
+        }
+
+        #guestSelectContainer {
+            display: grid;
+            grid-row-gap: 7px;
+        }
+
+        /****************************************
+         *         GENERAL CSS CLASSES          *
+         ****************************************/
+
+        html,body {
+            height:100%;
+            /*font-family:*/ Verdana, Geneva, Tahoma, sans-serif
+        }
+
+        .cpc1 {
+            z-index: 0;
+            padding-bottom: 20px
+        }
+
+        .cpc2 ul {
+            column-count: 2;
+            -webkit-columns: 2;
+            -moz-columns: 2;
+            font-size: 4vw;
+        }
+
+        .cpc2 ul > li {
+            display: inline-block;
+            width: 100%
+        }
+
+        #dateInformationContainer {
+            display: none;
+        }
+
+        #logoBreadcrumbContainer {
+            background: var(--header-colour);
+            color: var(--header-text);
+            padding: 10px
+        }
+
+        #mapPhoneContainer {
+            background-color: var(--background-colour);
+            color: var(--font-colour);
+            padding: 10px;
+        }
+
+        .productCard {
+            border-radius: 2px;
+            padding: 20px;
+            background-color: white;
+        }
+
+        .productImage {
+            text-align: center;
+        }
+
+        .child4 {
+            background: white;
+            padding: 10px 10px 10px 10px;
+            align-content: center;
+            text-align: center;
+        }
+
+        .child5 {
+            background: white;
+        }
+
+        .c5p1child {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .child6 {
+            background: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .promo {
+            text-align: center;
+        }
+
+        .promo a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .datesInput {
+            padding: 0;
+            border: solid transparent;
+            border-width: 1px 0;
+            font-size: small;
+            text-align: center;
+            width: 25%;
+            /* Make Inputs unselectable */
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .changeInfo button {
+            background-color: var(--change-button-background);
+            color: var(--change-button-colour);
+            border-color: var(--change-button-colour);
+        }
+
+            .changeInfo button:hover {
+                background-color: var(--change-button-hover);
+                color: var(--change-button-hover-text);
+            }
+
+        .search {
+            background-color: var(--search-button-background);
+            color: var(--search-button-colour);
+            border-color: var(--search-button-colour);
+        }
+
+            .search:hover {
+                background-color: var(--search-button-hover);
+                color: var(--search-button-hover-text);
+            }
+
+        .navButton {
+            background-color: var(--change-button-background);
+            color: var(--change-button-colour);
+            text-decoration: none;
+            text-transform: uppercase;
+            border-color: var(--change-button-colour);
+        }
+            .navButton:hover {
+                background-color: var(--change-button-hover);
+                color: var(--change-button-hover-text);
+            }
+
+        #priceCarousel {
+            padding: 0 5px;
+            text-align: center;
+        }
+
+        .btn, .time-card {
+            background-color: var(--rate-room-select-background);
+            color: var(--rate-room-select-colour);
+            border-color: var(--rate-room-select-colour);
+        }
+
+            .btn:hover, .time-card:hover, .time-card.active-card, .plusminus-button {
+                background-color: var(--rate-room-select-hover) !important;
+                color: var(--rate-room-select-hover-text) !important;
+            }
+
+        .selectBorder {
+            text-align: center;
+        }
+
+        #hero-image-container {
+            display: none;
+        }
+
+        /****************************************
+         *              ANIMATIONS              *
+         ****************************************/
+
+        .anim-grow {
+            -webkit-transform: perspective(1px) translateZ(0);
+            -webkit-transition-duration: 0.3s;
+            -webkit-transition-property: transform;
+            transform: perspective(1px) translateZ(0);
+            transition-duration: 0.3s;
+            transition-property: transform;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        }
+
+        .anim-grow:hover, .anim-grow:focus, .anim-grow:active {
+            -webkit-transform: scale(1.05);
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+        }
+
+        .icon-shake-hover:hover {
+            animation: shake 0.2s ease-in-out 0.1s infinite alternate;
+        }
+
+        @keyframes shake {
+            from {
+                transform: rotate(25deg);
+            }
+            to {
+                transform-origin: center center;
+                transform: rotate(-25deg);
+            }
+        }
+
+        @-webkit-keyframes shake {
+            from {
+                -webkit-transform: rotate(25deg);
+            }
+            to {
+                -webkit-transform-origin:center center;
+                -webkit-transform: rotate(-25deg);
+            }
+        }
+
+        .placeholder {
+            max-width: 100%;
+            background: white;
+        }
+
+        .faux-button-wrapper {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            height: 40px;
+            margin: 1rem;
+        }
+
+        .faux-button {
+            background: #DDDDDD;
+            width: 83px;
+        }
+
+        .faux-view-switch {
+            height: 24px;
+            background: #DDDDDD;
+            width: 220px;
+            margin: 1rem;
+        }
+
+        .faux-title {
+            height: 30px;
+            width: 180px;
+            margin: 3rem 1rem 0rem 2rem;
+            background: #DDDDDD;
+        }
+
+        .faux-detail-container {
+            display: grid;
+            grid-template-columns: auto;
+        }
+
+        .faux-image-wrapper {
+            position: relative;
+            height: 320px;
+            width: 320px;
+            margin: 1rem 2rem;
+            grid-column: 1;
+        }
+
+        .faux-image {
+            background: #dddddd;
+            height: 100%;
+            position: absolute;
+            width: 100%;
+        }
+
+        .faux-selection-wrapper {
+            margin-top: 1rem;
+        }
+
+        .faux-selection {
+            background: #DDDDDD;
+            height: 110px;
+            margin: 1rem 2rem;
+        }
+
+        .faux-features-wrapper {
+            height: 100px;
+            width: 320px;
+            margin: 0 2rem;
+            background: #DDDDDD;
+            grid-column: 1;
+        }
+
+        .faux-extras-container {
+            display: grid;
+            padding: 10px;
+            border-bottom: 0.5px groove lightgrey;
+        }
+
+        .shimmer {
+            overflow: hidden;
+            position: relative;
+        }
+
+            .shimmer::before {
+                content: '';
+                position: absolute;
+                background: linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100% );
+                height: 100%;
+                width: 100%;
+                z-index: 1;
+                animation: shimmer 1s infinite;
+            }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /****************************************
+         *            MEDIA QUERIES             *
+         ****************************************/
+
+        @media only screen and (min-width: 600px) {
+            .progress-tracker .name {
+                display: block;
+                vertical-align: bottom;
+                text-align: center;
+                margin-bottom: 1em;
+                opacity: 0.3;
+            }
+
+            .cpc2 ul {
+                font-size: inherit;
+            }
+
+            .cpc2 ul > li {
+                display: list-item;
+                width: 100%
+            }
+        }
+
+        @media only screen and (min-width: 768px) {
+            .logoBreadcrumb {
+                display: grid;
+                grid-template-columns: auto auto;
+                width: 768px;
+            }
+
+            .faux-detail-container {
+                grid-template-columns: auto 1fr;
+                grid-template-rows: auto auto 1fr;
+            }
+
+            .faux-selection-wrapper {
+                grid-row: 2/4;
+                grid-column: 2;
+            }
+
+            .faux-selection {
+                width: 90%;
+                margin-bottom: 1rem;
+                margin: 0.5rem 0.5rem 1rem 0.5rem;
+            }
+
+            .child1 img {
+                height: 100%;
+                width: 100%;
+                object-fit: scale-down;
+                max-width: 20vw;
+            }
+
+            .c3p1 {
+                padding-right: 10px;
+            }
+
+            .child3Parent1 {
+                grid-template-columns: auto 1fr;
+            }
+
+            .desktopParent {
+                display: grid;
+                align-items: end;
+                grid-row-gap: 10px;
+            }
+
+            .roomNumber {
+                border-right: 1px solid rgba(0,0,0,0.2);
+            }
+            
+
+            .header {
+                display: grid;
+                grid-template-areas:
+                    "logo logo logo"
+                    "map map map"
+                    "hero hero hero";
+            }
+
+            #logoBreadcrumbContainer {
+                grid-area: logo;
+            }
+
+            .logoBreadcrumb {
+                grid-template-columns: auto 1fr;
+            }
+
+            #mapPhoneContainer {
+                grid-area: map;
+                background-color: var(--background-colour-cc);
+            }
+
+            #hero-image-container {
+                z-index: -1;
+                height: 40vh;
+                display: block;
+                grid-area: map-start / hero-start/ hero-end / hero-end;
+            }
+
+            .hero-image {
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-image: url('/img/2498/62023ba9-7433-4145-87f8-ca24f2f67f0e.png');
+                position: relative;
+                width: 100%;
+                height: 50vh;
+                bottom: 5vh;
+                z-index: -1;
+            }
+
+            .child2 {
+                align-items: center;
+                display: grid;
+            }
+
+
+            .child1 img {
+                height: min-content;
+                width: min-content;
+                object-fit: scale-down;
+                max-width: 20vw;
+            }
+            
+
+            .cpc2 ul > li {
+                    text-align: center;
+                }
+
+
+            }
+
+        @media only screen and (min-width: 992px) {
+            body {
+                background: url("/img/White.png") no-repeat center center fixed;
+                -webkit-background-size: cover;
+                -moz-background-size: cover;
+                -o-background-size: cover;
+                background-size: cover;
+            }
+
+            .cpc2 ul {
+                column-count: 4;
+            }
+
+            .child2Parent1 {
+                grid-template-columns: 1fr 2fr;
+                align-items: center;
+                grid-auto-rows: 80px;
+            }
+
+            #productContainerGrid {
+                grid-template-columns: auto auto;
+                grid-column-gap: 20px;
+                width: 992px;
+                overflow-y: visible;
+            }
+
+            .productGrid {
+                grid-template-columns: 20rem 1fr;
+            }
+
+            .logoBreadcrumb {
+                width: 992px;
+            }
+
+            #priceCarousel {
+                padding: 0 6rem;
+                text-align: center;
+            }
+
+            .stayContainer {
+                display: grid;
+                justify-content: center;
+            }
+
+            #childContainer {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                grid-template-rows: auto auto;
+                align-items: baseline;
+                justify-content: center;
+                overflow-y: visible;
+                height: unset;
+                background: white;
+                width: 992px;
+                padding-bottom: 10px;
+            }
+
+            #logoBreadcrumbContainer {
+                display: grid;
+                justify-content: center;
+            }
+
+            #mapPhoneContainer {
+                display: grid;
+                justify-content: center;
+            }
+
+            #calendarCase {
+                width: 26rem;
+            }
+
+            .child3 {
+                width: 992px;
+            }
+
+            .rateDetails, .placeholder {
+                width: 992px;
+                justify-self: center;
+            }
+
+            .extras {
+                width: 992px;
+                justify-self: center;
+                grid-template-columns: auto 18rem;
+                grid-column-gap: 10px;
+            }
+
+            .dateInformation {
+                grid-template-columns: repeat(6, auto);
+                grid-template-areas:
+                                   "arrival depart . . . ."
+                                   "arrivalFrom departFrom . . . ."
+                                   "arrivalDate departDate roomNo adultNo childNo changeInfo"
+                                   ". stay . . . .";
+
+                width: 992px;
+                grid-row-gap: 0px;
+                text-align: center;
+            }
+
+            #dateInformationContainer {
+                justify-content: center;
+            }
+
+            .roomNo, .adultNo, .childNo, .arrivalDate, .departDate {
+                border-top: 1px solid black;
+                border-bottom: 1px solid black;
+                padding: 6px;
+                font-size: unset;
+                font-weight: unset;
+                text-align: center;
+            }
+
+            .promo {
+                grid-column: 2;
+                text-align: center;
+                margin: -10px;
+                grid-row: 2;
+                align-self: normal;
+            }
+
+
+            .child6 {
+                grid-row: 1;
+                grid-column: 2;
+            }
+
+            .roomsOccupancyContainer {
+                display: grid;
+                padding-left: 1.4rem;
+            }
+
+            .roomsOccupancy {
+                display: grid;
+                grid-row: 2;
+                grid-column: span 2;
+                padding: 10px;
+                border-radius: 2px;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), 0px 0px 10px 0px rgba(0, 0, 0, 0.22);
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+
+            .child3 {
+                width: 1200px;
+            }
+
+            .logoBreadcrumb {
+                width: 1200px;
+            }
+
+            .rateDetails, .placeholder {
+                width: 1200px;
+                justify-self: center;
+            }
+
+            .extras {
+                width: 1200px;
+                justify-self: center;
+            }
+
+            .dateInformation {
+                width: 1200px;
+            }
+
+            #productContainerGrid {
+                width: 1200px;
+            }
+
+            #childContainer {
+                width: 1200px;
+            }
+        }
+
+        .plusminus-button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .selected-activity-card {
+            padding: 1rem;
+            border: 1px solid grey;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            display: grid;
+            width: 100%;
+        }
+
+        .activity-image {
+            display: grid;
+            justify-content: center;
+        }
+
+            .activity-image img {
+                width: 100%;
+                max-width: 400px;
+                max-height: 300px;
+                object-fit: cover;
+                border-radius: var(--radius);
+            }
+
+        .activity-tickets {
+            display: grid;
+        }
+
+            .activity-tickets.btn {
+                margin-top: 1rem;
+            }
+
+
+        .activity-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .activity-selected-page-container {
+            margin-top: 12rem;
+            width: 100%;
+        }
+
+        .buttons {
+            grid-column: 3 / 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .count {
+            margin: 0 10px;
+        }
+
+        input.count {
+            border: none;
+            border-bottom: 1px solid #ccc;
+            outline: none;
+            text-align: center;
+            cursor: default;
+            background: inherit;
+            width: 5rem;
+        }
+
+        .activity-duration-count {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+            .activity-duration-count > .activity-count {
+                justify-self: end;
+            }
+
+        .activity-description {
+            border-top: 1px solid black;
+            margin: 1rem 1rem 0 1rem;
+            padding: 1rem;
+        }
+
+        .ticket {
+            border-bottom: 1px solid lightgrey;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: auto 80px;
+            grid-column-gap: 1rem;
+            grid-template-rows: auto auto auto;
+        }
+
+        .ticket-type {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .ticket-type-description {
+            font-size: 0.8rem;
+            grid-row: 2;
+            grid-column: span 2;
+        }
+
+        .ticket-price {
+            grid-column: 2;
+            text-align: center;
+            grid-row: 1;
+        }
+
+        .ticket-quantity-select {
+            grid-column: span 2;
+            grid-row: 3;
+        }
+
+
+        .column-card {
+            float: left;
+            width: min-content;
+            text-align: center;
+        }
+
+            .column-card::after {
+                content: "";
+                display: table;
+                clear: both;
+            }
+
+            .column-card:not(:last-child) {
+                border-right: 1px solid lightgrey;
+            }
+
+        .activity-times-columns {
+            border-left: 1px solid lightgrey;
+            border-right: 1px solid lightgrey;
+        }
+
+
+        .ft-btn.hidden {
+            display: none;
+        }
+
+        .capacity-pill {
+            border-radius: 20px;
+            padding: 5px 10px;
+            margin-top: 5px;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+        }
+
+        .time-card {
+            width: 120px;
+            border-radius: 10px;
+            margin: 5px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease; /* Added transition */
+            backface-visibility: hidden;
+        }
+
+            .time-card:hover {
+                transform: scale(1.05); /* Scale up on hover */
+                box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); /* Slight increase in box shadow */
+            }
+
+            .time-card:active {
+                transform: scale(1) translateY(2px); /* Depress the card slightly on click */
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /* Adjust box shadow */
+            }
+
+            .time-card.active-card {
+                transform: scale(1) translateY(2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+                
+
+
+        .cross-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.75); /* Light background color for the cross overlay */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .cross-overlay::before,
+            .cross-overlay::after {
+                content: '';
+                position: absolute;
+                width: 75%;
+                height: 2px;
+                background-color: #ccc; /* Cross color */
+            }
+
+            .cross-overlay::before {
+                transform: rotate(45deg);
+            }
+
+            .cross-overlay::after {
+                transform: rotate(-45deg);
+            }
+
+        .flatpickr-day {
+            border-radius: 0 !important;
+        }
+
+            
+
+        .unavail {
+            background: #ccc;
+            color: #ccc;
+            border-color: #ccc;
+            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1' preserveAspectRatio='none' viewBox='0 0 100 100'><path d='M100 0 L0 100 ' stroke='lightgrey' stroke-width='4'/><path d='M0 0 L100 100 ' stroke='lightgrey' stroke-width='4'/></svg>");
+            pointer-events: none;
+            cursor: no-drop;
+        }
+
+    </style>
+
+</head>
+<body data-session-id="dtrzrhoyptmt3qqcka3jxacy" data-engine-id="0" data-engine-type="R">
+        <!-- Google Tag Manager (noscript) -->
+        <noscript>
+            <iframe src='https://www.googletagmanager.com/ns.html?id=GTM-REDACTED'
+                    height="0" width="0" style="display: none; visibility: hidden"></iframe>
+        </noscript>
+        <!-- End Google Tag Manager (noscript) -->
+    <input hidden id="noExtras" name="noExtras" value="0" />
+    <input hidden id="adultsCount" />
+    <input hidden id="childCount" />
+    <input hidden id="eventCode"/>
+
+    <div id="parent">
+<form action="/BookHotel/GetRates" data-ajax="true" data-ajax-method="GET" data-ajax-mode="replace" data-ajax-update="#rates" id="getRooms" method="post" role="form">            <input id="hotelID" name="hotelID" hidden value="2498" />
+            <input hidden id="productID" name="productID" value="-1" />
+            <input hidden id="rateID" name="rateID" value="0" />
+            <input hidden id="unitID" name="unitID" value="0" />
+            <input hidden id="typeID" name="typeID" value="0" />
+            <input hidden id="nights" name="nights" value="0" />
+            <input hidden id="calTest" name="ct" value="0" />
+            <input hidden id="viewID" name="viewID" value="1" />
+            <input hidden id="configuredRooms" name="configuredRooms" value="2" />
+            <input hidden id="defaultConfiguredRooms" name="defaultConfiguredRooms" value="2" />
+            <input hidden id="eventID" name="eventID" value="0"/>
+            <input hidden id="eventType" name="eventType" value=""/>
+            <input hidden id="rooms" name="rooms" value="1" />
+            <input hidden id="roomsInCart" name="roomsInCart" value="0" />
+            <input hidden id="cartIndex" name="cartIndex" value="0" />
+            <input hidden id="adultsCount" />
+            <input hidden id="childCount" />
+            <input hidden id="autoExpand" value="1" />
+            <input type="text" id="source" value="" name="source" hidden />
+            <input type="text" id="tenant" value="burghisland" name="tenant" hidden />
+            <input type="text" id="groupID" name="groupID" hidden />
+            <input type="text" id="fontName" name="fontName" value="" hidden />
+            <input type="text" id="lastAvlClick" name="lastAvlClick" value="" hidden />
+            <input type="number" id="preSelectedNights" name="preSelectedNights" value="0" hidden />
+            <input type="text" id="lastTimeDiv" name="lastTimeDiv" value="" hidden />
+            <input type="text" id="defaultEngine" name="defaultEngine" value="0" hidden />
+            <input type="text" id="defaulttypeID" name="defaulttypeID" value="0" hidden />
+            <input type="text" id="defaultrateID" name="defaultrateID" value="0" hidden />
+            <input type="text" id="defaultproductID" name="defaultproductID" value="-1" hidden />
+            <input type="text" id="hideCode" name="hideCode" value="" hidden />
+            <input type="text" id="preArrivalString" name="preArrivalString" value="" hidden />
+            <input type="text" id="discountAmount" value="" hidden />
+            <div class="header">
+                <div id="logoBreadcrumbContainer">
+                    <div class="logoBreadcrumb">
+                        <div class="child1" onclick="backToStart()">
+                                <img id="hotelLogo" src="/img/2498/f7d7517d-155e-4b39-b6eb-d5d232342470.png" alt="Hotel Logo" />
+                        </div>
+                        <div class="child2">
+                            <div class="child2Parent1">
+                                <div class="cpc1">
+                                    <ol class="progress-tracker" data-steps="3">
+                                        <li id="stepOne" class="active">
+                                            <span class="step"><span>1</span></span>
+                                        </li>
+                                        <li id="stepTwo">
+                                            <span class="step"><span>2</span></span>
+                                        </li>
+                                        <li id="stepThree">
+                                            <span class="step"><span>3</span></span>
+                                        </li>
+                                    </ol>
+                                </div>
+                                <div class="cpc2">
+                                    <ul style="margin-bottom: 0; list-style-type: none">
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="mapPhoneContainer">
+                    <div class="child3">
+                        <div class="child3Parent1">
+                            <div class="c3p1">
+                                <span><i class="fas fa-map-marker-alt"></i>&nbsp;<a href="https://maps.app.goo.gl/zJ5jtufXM1ULG7277" target="_blank" style="text-decoration: none; color:inherit">Burgh Island Hotel, Bigbury-on-Sea, Kingsbridge, TQ7 4BG</a></span>
+                            </div>
+                            <div class="c3p2">
+                                <span><i class="fas fa-phone"></i>&nbsp;<a  id="contactPhone" href="tel:01548 810 514" style="text-decoration: none; color:inherit">01548 810 514</a></span>
+                            </div>
+                        </div>
+                        <div id="dateInformationContainer">
+                            <div class="dateInformation">
+                                <div class="arrivalInfo check-in">CHECK IN</div>
+                                <div class="arrivalInfo arrivalTime"></div>
+                                <div class="arrivalInfo arrivalDate"></div>
+                                <div class="departInfo check-out">CHECK OUT</div>
+                                <div class="departInfo departTime"></div>
+                                <div class="departInfo departDate"></div>
+                                <div class="departInfo stay"></div>
+                                <div class="changeInfo">
+                                    <button type="button" class="btn changeInfoBtn" onclick="changeInfo()" style="border-radius: 0 var(--radius) var(--radius) 0; width: 100%">START OVER</button>
+                                </div>
+                                <div class="occupancy roomNo"></div>
+                                <div class="occupancy adultNo"></div>
+                                <div class="occupancy childNo"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    <div id="hero-image-container">
+                        <div class="hero-image" style="background-image: url('/img/2498/62023ba9-7433-4145-87f8-ca24f2f67f0e.png')"></div>
+                    </div>
+            </div>
+            <div id="productContainer" style="display: none;">
+                <div id="productContainerGrid">
+                </div>
+            </div>
+            <div class="stayContainer">
+                <div id="childContainer" style="display: none;">
+                    <div class="child4">
+                        <div class="child4Parent1">
+                            <label>CHECK IN - CHECK OUT</label>
+                            <span class="form-control" id="dateSelection">
+                                <input readonly class="datesInput" id="arrival" name="arrival" value="Check In" style="text-align: center;" /> - <input readonly class="datesInput" id="departure" name="departure" value="Check Out" style="text-align: center;" />
+                                <span><small id="nightStayText"></small></span>
+                            </span>
+                            <div id="calendar">
+                                
+
+<input type="text" value="10" id="configuredNights" style="display:none" />
+
+<style>
+    .k-nav-today{
+        font-size: smaller;
+    }
+
+    .k-calendar .k-nav-fast .k-footer .k-nav-today {
+        color: #ffffff
+    }
+
+    .k-calendar td.k-state-selected .k-link{
+        border-color: #bd8d27;
+        background-color: #bd8d27;
+    }
+
+    .k-calendar .k-today .k-link {
+        color: #bd8d27;
+        box-shadow: inset 0 0 0 1px #bd8d27;
+    }
+
+    .k-calendar-range td.k-range-end, 
+    .k-calendar-range td.k-range-mid,
+    .k-calendar-range td.k-range-start {
+        background-image: linear-gradient(transparent 1px, #bd8d274d 1px, #bd8d274d calc(100% - 1px),transparent calc(100% - 1px));
+    }
+
+    .k-state-choose {
+        background-color: #bd8d27;
+    }
+
+    .k-state-choose>div{
+        color : #ffffff;
+    }
+
+    .available{
+        color : #FFFFFF;
+        background-color : #748a96;
+    }
+    .stepDone{
+        background-color : #9F8769;
+    }
+
+    .back-prompt{
+        color : #9F8769;
+    }
+
+    #calendarFooter {
+        border: 0.5px solid #cccccc;
+        text-align: left;
+        font-size: 14px;
+        padding: 4px;
+    }
+
+    .unavailable {
+        color: #999;
+        opacity: 0.5;
+    }
+
+    @media only screen and (min-width: 992px) {
+#calendarCase {
+    width: 25rem;
+    }
+    }
+
+/*    #month1,
+    #month1 .k-calendar-view,
+    #month1 .k-content {
+        width: 100%;
+    }*/
+
+</style>
+
+<script>
+    var arrival, departure;
+    var stayDates = [];
+    //if (monthlyRates.length == 0) {
+    //    FetchRates();
+    //}
+
+    function prices(data) {
+        var minStay = ""
+        for (var r = 0; r < monthlyRates.length; r++) {
+            var index = -1;
+            var content = monthlyRates[r];
+            index = content.indexOf(data.dateString + ':');
+            if (index >= 0) {
+                index = content.indexOf(":");
+                if (index >= 0) {
+                    if (1 === 0) {
+                        if (content.indexOf("*") >= 0) {
+                            minStay = "*";
+                        }
+                        return "<span>" + "\u2713" + minStay + "</span>";
+                    } else {
+                        return "<span><small>&#163;" + content.substring(index + 1) + "</small></span>";
+                    }
+                }
+            }
+        }
+        return "<span class='unavailable'>" + "\u2715" + "</span>";
+    }
+
+    function clearSelection(obj) {
+        obj.clearSelection();
+        obj.selectRange({ start: undefined, end: undefined });
+    }
+
+    function throttle(func, limit) {
+        let lastFunc;
+        let lastRan;
+        return function () {
+            const context = this;
+            const args = arguments;
+            if (!lastRan) {
+                func.apply(context, args);
+                lastRan = Date.now();
+            } else {
+                clearTimeout(lastFunc);
+                lastFunc = setTimeout(function () {
+                    if (Date.now() - lastRan >= limit) {
+                        func.apply(context, args);
+                        lastRan = Date.now();
+                    }
+                }, limit - (Date.now() - lastRan));
+            }
+        };
+    }       
+   
+    function changeDate() {
+        $("#departure").val("");
+        $("#arrival").val("");
+        $("#nightStayText").text("");
+        $("#promoCode").val("");
+        $("#codeValidation").text("");
+        $("#discCode").val("");
+
+        let range = this.selectRange();
+
+        if (range.end === undefined) {
+            var arrival = new Date(range.start);
+            $("#arrival").val(range.start.toLocaleDateString("en-GB"));
+            if(!checkDateAvailable(convertDate(arrival), monthlyRates)) {
+                error("Please change your Stay", "Unfortunately, this date is not available. Please select a new date.");
+                clearSelection(this);
+            }
+
+            toggleSearch(true);
+            return;
+        }
+
+        let nights = dateDiff(range.start, range.end);
+        if (nights > $("#configuredNights").val()) {
+            error("Please select a shorter Stay", "Maximum nights of on line bookings allowed is " + $("#configuredNights").val());
+
+            clearSelection(this);
+            toggleSearch(true);
+            return;
+        }
+
+        var checkDate;
+        checkDate = new Date(range.start);
+        for (var l = 0; l < nights; l++) {
+            if (!checkDateAvailable(convertDate(checkDate), monthlyRates)) {
+                error("Please change your Stay", "The period selected contains days with no Availability. Selection is cleared");
+
+                clearSelection(this);
+                toggleSearch(true);
+                return;
+            }
+
+            checkDate.setDate(checkDate.getDate() + 1);
+        }
+
+        $("#nights").val(Math.round(nights));
+        $("#arrival").val(range.start.toLocaleDateString("en-GB"));
+        $("#departure").val(range.end.toLocaleDateString("en-GB"));
+        $("#nightStayText").text("(" + Math.round(nights) + " Nights)");
+        $(".roomsOccupancy").show(100);
+
+
+        location.href = "#searchRates";
+        toggleSearch(false);
+    }
+            
+
+</script>
+
+<div id="calendarCase">
+                <div id="calendar-container">
+                    </div>
+<div id="calendarFooter">
+                <div class="no-availability">
+                    <small><i class='unavailable fa-light fa-xmark'></i> - There is no availability to arrive on this date, but you may still be able to select it for departure.</small>
+                </div>
+                <div class="custom-icon">
+                    <small><i class='fas fa-check'></i> The price shown in the calendar is the minimum rate for the selected night and may form part of a multi-night stay</small>
+                </div>
+                <div class="custom-icon">
+                    <small><i class='fas fa-dog'></i> Dogs are welcome in the Artist Studio and Beach House rooms only. &#163;25 per pet.</small>
+                </div>
+</div>
+</div>
+<div id="calendarErrorContainer" class="calendar-error" style="display: none;">
+    <span id="calendarError"></span>
+</div>
+<script>
+
+
+    function bbb(start, pax) {
+             
+
+         let minDate = new Date(2026,11,22);
+        if (start) {
+            minDate = convertDateFromString(start);
+        }
+
+        const calendar = document.getElementById('calendar-container').AdvancedCalendar
+        calendar.displayDate = minDate;
+
+        if (pax) {
+            $("#adults").val(pax);
+        }
+
+        calendar.refresh();
+         
+    }
+
+
+
+    $(document).ready(function() {
+        $("#calendarCase badge").addClass("available");
+
+        const date = new Date();
+        date.setDate(1);
+
+        if (0 > date.getFullYear()) {
+            date.setFullYear(0);
+        }
+
+        if (-1 >= 0) {
+            date.setMonth(-1);
+
+            const today = new Date();
+
+            if (date.getFullYear() === today.getFullYear()) {
+
+                if (date.getMonth() < today.getMonth()) {
+                    date.setFullYear(today.getFullYear() + 1);
+                }
+            }
+        }
+        let showPrice = false;
+                    
+        showPrice = true;
+        
+            
+        let minDate = new Date(2026,11,22);
+
+        let arrival = null;
+                    
+        arrival = new Date(1, 0, 1);
+        
+
+        let maxDate = new Date().setFullYear(new Date().getFullYear() + 10);
+        let displayDate = date;
+        if (minDate > date) {
+            displayDate = minDate;
+        }
+
+        const calendar = new AdvancedCalendar('calendar-container', {
+            availabilityUrl: '/BookHotel/FetchAvailability',
+            hotelID: $("#hotelID").val(),
+            unitID: $("#unitID").val(),
+            rateID: $("#defaultrateID").val(),
+            typeID: $("#defaulttypeID").val(),
+            productID: $("#defaultproductID").val(),
+            maxRange: $("#configuredNights").val(),
+            showPrice: showPrice,
+            minDate: minDate,
+            maxDate: maxDate,
+            view: "responsive",
+            displayDate: displayDate,
+            onChange: (event) => {
+                $("#calendarErrorContainer").hide();
+
+                let range = event.range;
+
+                $("#arrival").val(range.start.toLocaleDateString("en-GB", timeZone = "Europe/London"));
+
+                if (range.end) {
+                    $("#departure").val(range.end.toLocaleDateString("en-GB", timeZone = "Europe/London"));
+
+                    $("#promoCode").val("");
+
+
+                    let nights = dateDiff(range.start, range.end);
+                    $("#nightStayText").text(`(${nights} Nights)`);
+                    $("#nights").val(nights);
+                    toggleSearch(false);
+                }
+                else {
+                    $("#promoCode").val("");
+                    $("#codeValidation").text("");
+                    $("#discCode").val("");
+                    toggleSearch(true);
+                    $("#departure").val("Check Out");
+                    $("#nightStayText").text("");
+                    $("#nights").val(0);
+                }
+            },
+            onRangeError: (event) => {
+                $("#calendarError").text(`${event.error}`)
+                $("#calendarErrorContainer").show();
+                toggleSearch(true);
+            }
+        });
+
+        
+    });
+</script>
+
+
+                            </div>
+                        </div>
+                        <div class="details">
+
+                        </div>
+                    </div>
+                    <div class="desktopParent">
+                        <div class="child5">
+                            <div class="child5parent1">
+                                <div class="c5p1child">
+                                    <label>ROOM &amp; GUESTS</label>
+                                    <button type="button" class="form-control" id="roomGuests"><span id="roomCount">1 Room</span>, <span id="guestCount">2 Guests</span></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="roomsOccupancyContainer">
+                            <div class="roomsOccupancy" style="display: none">
+                                <div id="guestSelectContainer">
+                                    <div class="guestSelect">
+                                        <label>ROOM</label>
+                                        <label>ADULTS</label>
+                                            <label>CHILDREN</label>
+                                    </div>
+                                    <div class="guestSelect">
+                                        <div class="roomNumber">
+                                            <span>Room 1</span>
+                                        </div>
+                                        <div class="adults">
+                                            <select id="adults" name="adults" class="form-control selectBorder adultsCount guests" onchange="updateAndRefreshCalendar()">
+                                                        <option value="1">1</option>
+                                                        <option value="2">2</option>
+                                                        <option value="3">3</option>
+                                                        <option value="4">4</option>
+
+                                            </select>
+                                        </div>
+                                            <div class="children">
+                                                <select id="children" name="children" class="form-control selectBorder childCount guests" onchange="updateAndRefreshCalendar()">
+                                                            <option value="0">0</option>
+                                                            <option value="1">1</option>
+                                                            <option value="2">2</option>
+
+                                                </select>
+                                            </div>
+                                    </div>
+                                </div>
+                                <div class="addRooms">
+                                    <a href="javascript:void(0);" id="addRoomSelect" onclick="addRoomSelection()">Add a Room</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="child6">
+                            <button disabled type="button" id="search" class="btn search" onclick="searchRates()" style="width: 100%;">SEARCH</button>
+                        </div>
+                        <div class="promo">
+                            <a href="javascript:void(0);" id="addPromoLink" onclick="showPromo()"><small>Add a Promo code</small></a>
+                            <div id="codeCheck" class="input-group mb-3" style="display: none">
+                                <input id="discCode" type="text" class="form-control text-center" placeholder="Promo Code" aria-label="Promotional Code">
+                                <div class="input-group-append">
+                                    <button class="btn search" type="button" id="applyCode" onclick="checkCode()">APPLY</button>
+                                </div>
+                            </div>
+                            <div><small id="codeValidation"></small></div>
+                            <input id="promoCode" name="promoCode" class="form-control" hidden />
+                        </div>
+                        <div id="childAges" class="ages">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+</form>
+        <div class="placeholder shimmer" id="ratesPlaceholder" style="display: none;">
+            <div class="faux-button-wrapper">
+                <div class="faux-button"></div>
+            </div>
+            <div class="faux-view-switch"></div>
+
+            <div class="faux-detail-container">
+                <div class="faux-title"></div>
+
+                <div class="faux-info"></div>
+
+                <div class="faux-image-wrapper">
+                    <div class="faux-image"></div>
+                </div>
+
+                <div class="faux-features-wrapper">
+                </div>
+
+                <div class="faux-selection-wrapper">
+                    <div class="faux-selection"></div>
+                    <div class="faux-selection"></div>
+                    <div class="faux-selection"></div>
+                    <div class="faux-selection"></div>
+                </div>
+            </div>
+            <div class="faux-detail-container">
+                <div class="faux-title"></div>
+
+                <div class="faux-info"></div>
+
+                <div class="faux-image-wrapper">
+                    <div class="faux-image"></div>
+                </div>
+
+                <div class="faux-features-wrapper">
+                </div>
+
+                <div class="faux-selection-wrapper">
+                    <div class="faux-selection"></div>
+                    <div class="faux-selection"></div>
+                    <div class="faux-selection"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="rates" class="rateDetails" style="padding: 10px;">
+
+        </div>
+
+        <div class="placeholder shimmer" id="extrasPlaceholder" style="display: none;">
+            <div class="faux-extras-grid-container">
+                <div class="faux-extras-title-container">
+                    <div class="faux-extras-title"></div>
+                </div>
+
+                <div class="faux-extras-container">
+                    <div class="faux-extras-image-wrapper">
+                        <div class="faux-extra-image"></div>
+                    </div>
+                    <div class="faux-extras-name-container">
+                        <div class="faux-extras-name"></div>
+                    </div>
+                    <div class="faux-extras-price"></div>
+                    <div class="faux-extras-description"></div>
+                    <div class="extrasDates">
+
+                        <div class="faux-facility-info">
+                            <div class="faux-facility-choose"></div>
+
+                            <div class="faux-people"></div>
+                            <div class="faux-people-select"></div>
+
+                            <div class="extraDateTimeContainer">
+                                <div class="faux-datetime-label"></div>
+                                <div class="faux-extra-date-time">
+                                    <div class="faux-extra-date"></div>
+                                    <div class="faux-extra-time"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="faux-extras-container">
+                    <div class="faux-extras-image-wrapper">
+                        <div class="faux-extra-image"></div>
+                    </div>
+                    <div class="faux-extras-name-container">
+                        <div class="faux-extras-name"></div>
+                    </div>
+                    <div class="faux-extras-price"></div>
+                    <div class="faux-extras-description"></div>
+                    <div class="extrasDates">
+
+                        <div class="faux-facility-info">
+                            <div class="faux-facility-choose"></div>
+
+                            <div class="faux-people"></div>
+                            <div class="faux-people-select"></div>
+
+                            <div class="extraDateTimeContainer">
+                                <div class="faux-datetime-label"></div>
+                                <div class="faux-extra-date-time">
+                                    <div class="faux-extra-date"></div>
+                                    <div class="faux-extra-time"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="customiseStay" class="extras" style="padding: 10px">
+
+        </div>
+
+        <div id="checkout" class="checkout" style="padding: 10px;">
+        </div>
+    </div>
+
+    <script>
+    </script>
+    </body>
+</html>
+
+
+<script>
+    $(function () {
+        var preArrival = $("#preArrivalString").val();
+        if (preArrival == undefined) {
+            preArrival = "";
+        }
+        if (0 > 0 && $("#preArrivalString").val() !== "") {
+            $("#childContainer").hide();
+            $(".child3Parent1").hide();
+
+            $("#arrival").val(preArrival);
+            $("#adultsCount").val($("#adults").val());
+            $("#childCount").val($("#children").val());
+
+
+            const date = convertDateFromString(preArrival);
+            const nights = parseInt($("#nights").val());
+            date.setDate(date.getDate() + nights);
+
+            const depDate = moment(date).format("DD/MM/YYYY");
+            $("#departure").val(depDate);
+            $("#dateInformationContainer").css("display", "grid");
+
+
+            searchRates();
+            return;
+        }
+
+        if (0 <= 1) {
+            $("#childContainer").show();
+        }
+        else if (0 > 1) {
+            $("#productContainer").show();
+        }
+    });
+
+    //$("#children").on('change', function () {
+    //    let selectedChildren = $(this).val();
+    //    let content = "";
+    //    if (selectedChildren > 0) {
+    //        content = "<label>Please enter the ages of the Children below</label>";
+
+    //        for (var i = 0; i < selectedChildren; i++) {
+    //            let count = i + 1;
+    //            content += "<div class=\"agesContainer\">";
+    //            content += "<label for=\"ac" + i + "\">Child " + count + "</label>";
+    //            content += "<input id=\"ac" + i + "\" type=\"text\" class=\"ageOfChildren form-control\" />";
+    //            content += "</div>";
+    //        }
+    //    }
+
+    //    $("#childAges").html(content);
+    //})
+
+    $("#roomGuests").on('click',
+        function() {
+            $(".roomsOccupancy").toggle(100);
+        });
+
+    function populateCarousel(firstDate, secondDate, thirdDate, nights, nextOrLast) {
+
+        $.ajax({
+            url: "/BookHotel/PopulatePriceCarousel",
+            method: "POST",
+            async: false,
+            data: {
+                hotelID: $("#hotelID").val(),
+                nights: Math.round(nights),
+                firstDate: firstDate,
+                secondDate: secondDate,
+                thirdDate: thirdDate,
+                productID: $("#defaultproductID").val(),
+                nextOrLast,
+                typeID: $("#typeID").val()
+            },
+            success: function(rates) {
+
+                if (rates.FirstArrival) {
+                    if (rates.FirstAvailable === 0) {
+                        $("#firstPrice").addClass("disabled");
+                        $("#firstPriceSpan").text("SOLD OUT");
+                        $("#firstNightSpan").text("");
+                    } else {
+                        $("#firstPriceSpan").text("from " + rates.FirstCost);
+                        $("#firstNightSpan").text(Math.round(rates.FirstNights) + " Nights");
+                        $("#firstPrice").removeClass("disabled");
+                        $(".selected").removeClass("selected");
+                        $("#firstPrice").addClass("selected");
+                    }
+
+                    $("#firstDateSpan").val(moment(rates.FirstArrival).format("DD/MM/YYYY"));
+                    $("#firstDateSpan").text(moment(rates.FirstArrival).format("ddd, DD MMM"));
+                    $("#firstDeparture").val(moment(rates.FirstDeparture).format("DD/MM/YYYY"));
+                    $("#firstNightSpan").val(Math.round(rates.ThirdNights));
+                }
+
+                if (rates.SecondArrival) {
+                    if (rates.SecondAvailable === 0) {
+                        $("#secondPrice").addClass("disabled");
+                        $("#secondPriceSpan").text("SOLD OUT");
+                        $("#secondNightSpan").text("");
+                    } else {
+                        $("#secondPriceSpan").text("from " + rates.SecondCost);
+                        $("#secondNightSpan").text(Math.round(rates.SecondNights) + " Nights");
+                        $("#secondPrice").removeClass("disabled");
+                    }
+
+                    $("#secondDateSpan").val(moment(rates.SecondArrival).format("DD/MM/YYYY"));
+                    $("#secondDateSpan").text(moment(rates.SecondArrival).format("ddd, DD MMM"));
+                    $("#secondDeparture").val(moment(rates.SecondDeparture).format("DD/MM/YYYY"));
+                    $("#secondNightSpan").val(Math.round(rates.ThirdNights));
+                } else {
+                    $("#secondDateSpan").val("");
+                    $("#secondDateSpan").text("");
+
+                    $("#secondPriceSpan").text("");
+                    $("#secondNightSpan").text("");
+
+                    $("#secondPrice").addClass("disabled");
+                }
+
+                if (rates.ThirdArrival) {
+                    if (rates.ThirdAvailable === 0) {
+                        $("#thirdPrice").addClass("disabled");
+                        $("#thirdPriceSpan").text("SOLD OUT");
+                        $("#thirdNightSpan").text("");
+                    } else {
+                        $("#thirdPriceSpan").text("from " + rates.ThirdCost);
+                        $("#thirdNightSpan").text(Math.round(rates.ThirdNights) + " Nights");
+                        $("#thirdPrice").removeClass("disabled");
+                    }
+
+                    $("#thirdDateSpan").val(moment(rates.ThirdArrival).format("DD/MM/YYYY"));
+                    $("#thirdDateSpan").text(moment(rates.ThirdArrival).format("ddd, DD MMM"));
+                    $("#thirdDeparture").val(moment(rates.ThirdDeparture).format("DD/MM/YYYY"));
+                    $("#thirdNightSpan").val(Math.round(rates.ThirdNights));
+                } else {
+                    $("#thirdDateSpan").val("");
+                    $("#thirdDateSpan").text("");
+
+                    $("#thirdPriceSpan").text("");
+                    $("#thirdNightSpan").text("");
+
+                    //$("#thirdPrice").removeClass("itemhover");
+                    $("#right").removeClass("caretshover");
+
+                    $("#thirdPrice").addClass("disabled");
+                    $("#right").addClass("disabled");
+                }
+
+                $("#productID").val($("#defaultproductID").val());
+            }
+        });
+    }
+</script>

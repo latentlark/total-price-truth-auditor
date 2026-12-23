@@ -1,0 +1,121 @@
+{
+  "title": "Total Price Truth Auditor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Start with demo mode (the default): it returns three synthetic sample audits instantly and contacts no website. Switch to audit mode to check your own hotel's booking pages.",
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "demo returns 3 synthetic audit rows (a compliant UK hotel, a US hotel with a hidden resort fee, a UK hotel with a drip-added service charge) and makes no web requests. audit reads the URLs you provide and requires the authorization confirmation below.",
+      "enum": [
+        "demo",
+        "audit"
+      ],
+      "enumTitles": [
+        "Demo (synthetic sample, no web requests)",
+        "Audit (your own booking pages)"
+      ],
+      "default": "demo",
+      "prefill": "demo",
+      "editor": "select"
+    },
+    "authorizedSelfAudit": {
+      "title": "I am authorised to audit these booking pages",
+      "type": "boolean",
+      "description": "Required for audit mode. Tick only if you are the hotel, the hotel group or an agency acting for the hotel, and you are auditing the hotel's own direct-booking pages. Third-party booking sites and competitor pages are out of scope.",
+      "default": false,
+      "prefill": false,
+      "editor": "checkbox"
+    },
+    "urls": {
+      "title": "Hotel or booking page URLs (audit mode)",
+      "type": "array",
+      "description": "One URL per quote. Best results come from the booking-engine results page for your chosen dates (for example a Guestline or Net Affinity price summary). A hotel homepage is accepted and the Actor will report the booking links it finds. Ignored in demo mode.",
+      "default": [],
+      "prefill": [],
+      "editor": "stringList"
+    },
+    "checkInDate": {
+      "title": "Check-in date",
+      "type": "string",
+      "description": "YYYY-MM-DD. Leave empty for 30 days from today. Added to the booking URL only when it has no date parameters of its own.",
+      "editor": "textfield"
+    },
+    "nights": {
+      "title": "Nights",
+      "type": "integer",
+      "description": "Length of stay used when the page does not state it.",
+      "default": 2,
+      "prefill": 2,
+      "minimum": 1,
+      "maximum": 30,
+      "editor": "number"
+    },
+    "adults": {
+      "title": "Adults",
+      "type": "integer",
+      "description": "Number of adults for the quote.",
+      "default": 2,
+      "prefill": 2,
+      "minimum": 1,
+      "maximum": 10,
+      "editor": "number"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "description": "AUTO reads the currency from the page. Set a code to use it when the page shows amounts without a symbol.",
+      "enum": [
+        "AUTO",
+        "USD",
+        "GBP",
+        "EUR",
+        "CAD",
+        "AUD"
+      ],
+      "default": "AUTO",
+      "prefill": "AUTO",
+      "editor": "select"
+    },
+    "jurisdiction": {
+      "title": "Rule set",
+      "type": "string",
+      "description": "Which rule the flags follow: US (FTC junk-fees rule) or UK (DMCC Act drip pricing). AUTO decides from the page country, currency and domain.",
+      "enum": [
+        "AUTO",
+        "US",
+        "UK"
+      ],
+      "enumTitles": [
+        "Auto-detect",
+        "US (FTC junk-fees rule)",
+        "UK (DMCC Act drip pricing)"
+      ],
+      "default": "AUTO",
+      "prefill": "AUTO",
+      "editor": "select"
+    },
+    "maxUrls": {
+      "title": "Maximum URLs",
+      "type": "integer",
+      "description": "Safety cap. URLs beyond this number get a skipped row and are not fetched.",
+      "default": 50,
+      "prefill": 50,
+      "minimum": 1,
+      "maximum": 1000,
+      "editor": "number"
+    },
+    "timeoutSecs": {
+      "title": "Time budget (seconds)",
+      "type": "integer",
+      "description": "Total time allowed for audit mode. No new URL starts near the limit, and URLs not reached get a TIME_BUDGET_EXCEEDED row. Keep it below the run timeout.",
+      "default": 240,
+      "prefill": 240,
+      "minimum": 10,
+      "maximum": 3600,
+      "unit": "secs",
+      "editor": "number"
+    }
+  }
+}

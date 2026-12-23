@@ -1,0 +1,99 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "audits": {
+      "title": "Audit results",
+      "description": "One row per audited URL with advertised price, final total and the drip gap.",
+      "transformation": {
+        "fields": [
+          "auditStatus",
+          "hotelName",
+          "engine",
+          "jurisdiction",
+          "currency",
+          "nights",
+          "headlinePrice",
+          "mandatoryFees",
+          "taxes",
+          "totalPrice",
+          "dripGapAmount",
+          "dripGapPercent",
+          "complianceFlags",
+          "errorCode",
+          "hint",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "auditStatus": {
+            "label": "Status",
+            "format": "text"
+          },
+          "hotelName": {
+            "label": "Hotel",
+            "format": "text"
+          },
+          "engine": {
+            "label": "Engine",
+            "format": "text"
+          },
+          "jurisdiction": {
+            "label": "Rule set",
+            "format": "text"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "nights": {
+            "label": "Nights",
+            "format": "number"
+          },
+          "headlinePrice": {
+            "label": "Advertised price",
+            "format": "number"
+          },
+          "mandatoryFees": {
+            "label": "Mandatory fees",
+            "format": "number"
+          },
+          "taxes": {
+            "label": "Taxes",
+            "format": "number"
+          },
+          "totalPrice": {
+            "label": "Final total",
+            "format": "number"
+          },
+          "dripGapAmount": {
+            "label": "Drip gap",
+            "format": "number"
+          },
+          "dripGapPercent": {
+            "label": "Drip gap %",
+            "format": "number"
+          },
+          "complianceFlags": {
+            "label": "Flags",
+            "format": "array"
+          },
+          "errorCode": {
+            "label": "Error code",
+            "format": "text"
+          },
+          "hint": {
+            "label": "What to do",
+            "format": "text"
+          },
+          "sourceUrl": {
+            "label": "URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

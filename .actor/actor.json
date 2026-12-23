@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "total-price-truth-auditor",
+  "title": "Total Price Truth Auditor: Hotel Fee and Drip Pricing Check",
+  "description": "Hotel-authorized self-audits: compare the advertised nightly rate with the final total price including resort fees, service charges and taxes, and flag US FTC junk-fees and UK DMCC drip-pricing gaps. Guestline and Net Affinity. Demo mode needs no URL.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "readme": "../README.md",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256
+}

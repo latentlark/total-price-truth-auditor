@@ -1,0 +1,860 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="/App_Plugins/UmbracoForms/assets/aspnet-client-validation/dist/aspnet-validation.min.js?v=17.6.2" type="application/javascript"></script>
+
+    <!--Meta data: Title,Description and Keywords-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8" />
+    
+
+        <link rel="stylesheet" type="text/css" href="/assets/css/hdv.css?v=ZPAqqX7FnnoqtQm5hoW1AVgkjnO8vDbZZ5STGr9ufPM" />
+        <link rel="icon" href="/assets/images/hotelduvin/favicon.ico" sizes="any">
+        <link rel="icon" href="/assets/images/hotelduvin/favicon.png" type="image/png">
+        <link rel="apple-touch-icon" href="/assets/images/hotelduvin/apple-touch-icon.png">
+
+            <link rel="canonical" href="https://www.hotelduvin.com/" />
+
+    <title>Your Destination for Luxury and Comfort | Hotel du Vin</title>
+
+        <meta name="viewport" content="width=device-width" />
+        <meta name="description" content="Discover the charm of Hotel du Vin, an elegant collection of boutique hotels across the UK. Experience luxury, fine dining, and unique experiences." />
+        <meta name="keywords" content="hotelduvin,hotels" />
+            <script type='application/ld&#x2B;json'>{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.hotelduvin.com/"}]},{"@context":"https://schema.org","@type":"Organization","name":"Hotel du Vin","url":"https://www.hotelduvin.com/","logo":"https://www.hotelduvin.com/media/vobdhtfn/hdvlogo.svg","sameAs":["https://www.facebook.com/hdv.brand/","https://x.com/HotelduVinBrand/?mx=2","https://www.instagram.com/hotelduvin/"],"contactPoint":{"@type":"ContactPoint","telephone":"REDACTED","email":"redacted@example.com","contactType":"Customer Service","availableLanguage":"English"}}]}</script>
+
+    
+    <!-- Google Tag Manager -->
+    <script>
+        var dataLayer = dataLayer || [];
+
+        // general setup stuff used to configure tags in GTM
+        dataLayer.push({
+            Brand: 'Hdv',
+            IsLive: 'True',
+        });
+
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl + ''; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-REDACTED');
+    </script>
+
+
+
+    <!--Geo Schema: used reference from current site for what should be included-->
+
+        <!--Indexing-->
+
+    <!--OpenGraph-->
+        <meta name="og:title" content="Hotel du Vin" />
+        <meta name="og:type" content="" />
+        <meta name="og:image" content="https://www.hotelduvin.com/media/wvrgq4dl/hdv-cambridge-1-1.webp" />
+        <meta name="og:url" content="" />
+        <meta name="og:description" content="" />
+        <!--Twitter Card-->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="https://www.hotelduvin.com" )>
+        <meta name="twitter:title" content="Hotel du Vin">
+        <meta name="twitter:description" content="" />
+
+    <!-- HdV - Fonts -->
+    <script>
+        (function (d) {
+            var config = {
+                kitId: 'olq6xdx',
+                scriptTimeout: 3000,
+                async: true,
+                prefetch: true,
+                preconnect: true
+            },
+                h = d.documentElement, t = setTimeout(function () { h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive"; }, config.scriptTimeout), tk = d.createElement("script"), f = false, s = d.getElementsByTagName("script")[0], a; h.className += " wf-loading"; tk.src = 'https://use.typekit.net/' + config.kitId + '.js'; tk.async = true; tk.onload = tk.onreadystatechange = function () { a = this.readyState; if (f || a && a != "complete" && a != "loaded") return; f = true; clearTimeout(t); try { Typekit.load(config) } catch (e) { } }; s.parentNode.insertBefore(tk, s)
+        })(document);
+    </script>
+
+    <script>
+        var loadingText = 'Please wait...';
+    </script>
+
+    <script src="/assets/js/runtime.bundle.js?v=0K7t8twU5c-lIy6Fu93x1dHyE898botsdjI7eofTi8k" defer></script>
+    <script src="/assets/js/vendor.bundle.js?v=hhEpVllLWIuFIySwmL9VuCpfjJTUmNx8DuEFIvtlIiE" defer></script>
+    <script src="/assets/js/app.bundle.js?v=8j4hqwPXnqSLv7uJl2DNZbI7LNDn-gi0raPL8I0vM60" defer></script>
+    <script src="/assets/js/quickbook.bundle.js?v=jOOsqlyq8NN45I5Q-XxaLDekIgef54bw_Juw5iPntYY" defer></script>
+    
+    <script>
+        window.onload = function () {
+            var form = document.querySelector('.disablebutton');
+
+            if (form !== null) {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const valErrors = document.querySelectorAll(".field-validation-error span");
+
+                    if (valErrors.length === 0) {
+                        if (document.querySelectorAll(".validation-summary-errors").length > 0) {
+                            document.querySelector('.validation-summary-errors').remove();
+                        }
+                        var submitButton = this.querySelector('button[type="submit"]');
+                        submitButton.disabled = true;
+                        if (loadingText.length > 0) {
+                            submitButton.innerHTML = loadingText;
+                        }
+                        this.submit();
+                    }
+                });
+            }
+        };
+    </script>
+</head>
+
+<body data-page-name="/">
+    <div class="bg-white flex flex-column min-h--100vh">
+
+        
+
+<header class="p-sm--y inner-padding--x hide-print">
+    <div class="header-grid-item menu-trigger-container">
+        <div class="header-menu font-size-12" js-data-menu-trigger>
+            <span class="menu-trigger__icon">
+                <span class="menu-trigger__bar"></span>
+            </span>
+            <span class="h6 m-xs--t font-header">MENU</span>
+        </div>
+    </div>
+
+    <div class="header-grid-item">
+        <div class="header-logo">
+                <a href="/" class="flex flex-justify--center flex-align--center" data-track-element="" data-event-category="Internal Links" data-event-action="home_button" data-event-label="">
+                        <img src="/media/vobdhtfn/hdvlogo.svg" class="h--100" width="106" height="44" alt="Logo" />
+                </a>
+        </div>
+    </div>
+
+
+    <div class="header-grid-item">
+        <div class="header-links">
+            <div class="header-links--pages font-size-10 font-header">
+                        <a href="/account/sign-in/#" target="" aria-label="Sign In"
+                   class="white-space--nowrap">Sign In</a>
+                        <a href="/account/register/" target="" aria-label="Register"
+                   class="white-space--nowrap">Register</a>
+            </div>
+
+            <div class="header-links--icons" js-data-desktop-search>
+                    <form action="/search/" method="get" class="relative flex main-search" js-data-search-form>
+                        <label for="search" class="sr-only">Search</label>
+                        <input type="text" placeholder="Search" name="query" class="header__search-field"
+                           aria-label="Search" js-data-search-input />
+                        <span class="close hidden" js-data-search-close></span>
+                    </form>
+                    <a href="#" title="Search" class="icon-search m-md--l"
+                   aria-label="Search" js-data-search-button></a>
+                            <a href="https://www.facebook.com/hdv.brand/" target="_blank" class="icon-facebook" aria-label="Social link for Facebook" data-track-element="" data-event-category="External Links" data-event-action="Click" data-event-label="Facebook Header link">
+                            </a>
+                            <a href="https://www.instagram.com/hotelduvin/" target="_blank" class="icon-instagram" aria-label="Social link for Instagram" data-track-element="" data-event-category="External Links" data-event-action="Click" data-event-label="Instagram Header link">
+                            </a>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</header>
+
+
+        <main>
+            <!-- Homepage Hero -->
+<div class="hero min-h--500 homepage-hero p-8--y" id="scroll-to-text-container">
+                    <video id="video-bg-ab1e6376423142b2b5cc5e7e8c4a3e57"
+                   class="video-bg bg-img "
+                   width="1440"
+                   height="720"
+                   preload="none"
+                   muted loop playsinline disablepictureinpicture
+                   data-video-bg
+                   data-src="/media/w2fhn5mx/32265_hdv_wintercampaign_webbanner_2880x1440px.mp4"></video>
+            <button type="button"
+                    class="video-bg-toggle"
+                    data-video-bg-toggle="video-bg-ab1e6376423142b2b5cc5e7e8c4a3e57"
+                    data-label-play="Play background video"
+                    data-label-pause="Pause background video"
+                    aria-controls="video-bg-ab1e6376423142b2b5cc5e7e8c4a3e57"
+                    aria-label="Pause background video">
+                <img src="/assets/images/pause.svg" alt="" aria-hidden="true" width="24" height="24"
+                     class="video-bg-toggle__icon" data-video-bg-icon="pause" />
+                <img src="/assets/images/play.svg" alt="" aria-hidden="true" width="24" height="24"
+                     class="video-bg-toggle__icon" data-video-bg-icon="play" hidden />
+            </button>
+
+
+    <div class="hero__content relative zIndex-2">
+        <h1 class="h1 hero__title">The Winter Slowdown <span
+                class="header-stencil display--b"></span></h1>
+        <img src="/assets/images/homepage-hero-pattern.svg" alt="" class="hero__pattern" />
+        <p class="bodyCopy center-text hero__subtitle">
+            Save up to 25% on selected winter stays
+        </p>
+        <div class="hero__actions">
+                <a 
+                    href="/offers/room-offers/the-winter-slowdown/"
+                    class="btn btn--primary min-w--max-c"
+                    data-internal_link_component="Book offer main content"
+                >
+                    Unlock offer
+                </a>
+        </div>
+    </div>
+
+    <div class="hero-diamond js-scroll-to-text-component-trigger">
+        <a href="#" aria-label="scroll down" data-track-element="" data-event-category="Page Event" data-event-action="Click" data-event-label="Scroll Prompt">
+                <div class="diamond__container">
+                    <span></span>
+                </div>
+        </a>
+    </div>
+</div>
+
+<!-- / Homepage Hero -->
+
+<div class="umb-block-list">
+    <div class="inner-padding--x inner-padding--y inner-margin--y m-auto--x max-w--funnel-nav">
+        <div class="rich-text m-md--t">
+            <p style="text-align: center;"><span class="h2">WELCOME TO HOTEL DU VIN</span></p>
+<p style="text-align: center;">Allow us to introduce you to our distinctive collection of 19 boutique hotels across Great Britain. Each of our hotels is unique and brimming with character, offering stylishly comfortable rooms, exquisite dining and curated wine experiences. From the historic cobbled streets of Cambridge to vibrant bridges of Newcastle, Hotel du Vin provides the perfect blend of traditional charm and modern luxury, making it a leading choice in quintessentially British hotels. Our architecture is as rich as the dishes on our menus. Experience exceptional service and memorable stays in these wonderful buildings steeped in local history.</p>
+<p style="text-align: center;" class="MsoNormal">The Collection Hotels by Hotel du Vin each offer unique style and identity. Three iconic hotels in their own right, in Glasgow, Bristol’s Clifton Village and Wimbledon. Whilst the look, feel and offerings may differ, the high levels of service and standards remain paramount. From a stylish grill restaurant overlooking Bristol’s world-famous suspension bridge, to an Italian Orangery within the lush parklands of Wimbledon’s Cannizaro Park, to a three AA Rosette fine dining room nestled within five former Victorian townhouses in Glasgow’s stunning West End. Premium food and wine, luxurious surroundings, attentive yet unintrusive service. The perfect ingredients for memorable occasions.</p>
+        </div>
+    </div>
+
+
+
+
+<div class="outer-margin--y cards-container">
+
+    <div class="section-header relative zIndex-2">
+        <h2 class="h2 header-stencil">We exude charm</h2>
+        <hr class="hr--short">
+        <img src="/assets/images/h2-blob.svg" alt="Banner Blob" class="mal-h2-blob" />
+    </div>
+
+    <div class="cards">
+            <div class="card">
+                        <div class="card__img">
+                            <img src="/media/zbyhcjv4/hotel-du-vin-edinburgh-junior-suite-perrier-jouet-2-jun-24.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1dad780d66f8730" srcset="/media/zbyhcjv4/hotel-du-vin-edinburgh-junior-suite-perrier-jouet-2-jun-24.jpg?width=320&amp;height=320&amp;format=webp&amp;v=1dad780d66f8730 320w, /media/zbyhcjv4/hotel-du-vin-edinburgh-junior-suite-perrier-jouet-2-jun-24.jpg?width=400&amp;height=400&amp;format=webp&amp;v=1dad780d66f8730 400w, /media/zbyhcjv4/hotel-du-vin-edinburgh-junior-suite-perrier-jouet-2-jun-24.jpg?width=480&amp;height=480&amp;format=webp&amp;v=1dad780d66f8730 480w, /media/zbyhcjv4/hotel-du-vin-edinburgh-junior-suite-perrier-jouet-2-jun-24.jpg?width=640&amp;height=640&amp;format=webp&amp;v=1dad780d66f8730 640w, /media/zbyhcjv4/hotel-du-vin-edinburgh-junior-suite-perrier-jouet-2-jun-24.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1dad780d66f8730 768w" sizes="(min-width: 36em) 510px, min(100vw, 420px)" width="768" height="768" alt="A suite decorated in bright colours. There is a bed and a bath in view" loading="lazy" decoding="async" />
+                        </div>
+                    <div class="card__textbox absolute absolute-0--b absolute-0--l">
+                        <h2 class="h4">Stay with us</h2>
+                            <p class="card__subtitle bodyCopy m-xs--b">Stylish Rooms &amp; Suites</p>
+                            <a href="/locations/" class="btn btn--primary" aria-label="Explore" data-internal_link_component="CardComponent">Explore</a>
+                    </div>
+            </div>
+            <div class="card">
+                        <div class="card__img">
+                            <img src="/media/fmljeqtd/bistro-du-vin-3.jpg?rxy=0.6564580500070142,0.691358024691358&amp;width=768&amp;height=768&amp;format=webp&amp;v=1db97eaa6e07170" srcset="/media/fmljeqtd/bistro-du-vin-3.jpg?rxy=0.6564580500070142,0.691358024691358&amp;width=320&amp;height=320&amp;format=webp&amp;v=1db97eaa6e07170 320w, /media/fmljeqtd/bistro-du-vin-3.jpg?rxy=0.6564580500070142,0.691358024691358&amp;width=400&amp;height=400&amp;format=webp&amp;v=1db97eaa6e07170 400w, /media/fmljeqtd/bistro-du-vin-3.jpg?rxy=0.6564580500070142,0.691358024691358&amp;width=480&amp;height=480&amp;format=webp&amp;v=1db97eaa6e07170 480w, /media/fmljeqtd/bistro-du-vin-3.jpg?rxy=0.6564580500070142,0.691358024691358&amp;width=640&amp;height=640&amp;format=webp&amp;v=1db97eaa6e07170 640w, /media/fmljeqtd/bistro-du-vin-3.jpg?rxy=0.6564580500070142,0.691358024691358&amp;width=768&amp;height=768&amp;format=webp&amp;v=1db97eaa6e07170 768w" sizes="(min-width: 36em) 510px, min(100vw, 420px)" width="768" height="768" alt="Ocean view from a restaurant." loading="lazy" decoding="async" />
+                        </div>
+                    <div class="card__textbox absolute absolute-0--b absolute-0--l">
+                        <h2 class="h4">Dine with us</h2>
+                            <p class="card__subtitle bodyCopy m-xs--b">Exceptional Food &amp; Drink</p>
+                            <a href="/food-drink/" class="btn btn--primary" aria-label="Explore" data-internal_link_component="CardComponent">Explore</a>
+                    </div>
+            </div>
+            <div class="card">
+                        <div class="card__img">
+                            <img src="/media/loupkgpv/37741447616_356d7a9c6e_k.jpg?rxy=0.48878513786862926,0.599647266313933&amp;width=768&amp;height=768&amp;format=webp&amp;v=1db1b4ba53c9630" srcset="/media/loupkgpv/37741447616_356d7a9c6e_k.jpg?rxy=0.48878513786862926,0.599647266313933&amp;width=320&amp;height=320&amp;format=webp&amp;v=1db1b4ba53c9630 320w, /media/loupkgpv/37741447616_356d7a9c6e_k.jpg?rxy=0.48878513786862926,0.599647266313933&amp;width=400&amp;height=400&amp;format=webp&amp;v=1db1b4ba53c9630 400w, /media/loupkgpv/37741447616_356d7a9c6e_k.jpg?rxy=0.48878513786862926,0.599647266313933&amp;width=480&amp;height=480&amp;format=webp&amp;v=1db1b4ba53c9630 480w, /media/loupkgpv/37741447616_356d7a9c6e_k.jpg?rxy=0.48878513786862926,0.599647266313933&amp;width=640&amp;height=640&amp;format=webp&amp;v=1db1b4ba53c9630 640w, /media/loupkgpv/37741447616_356d7a9c6e_k.jpg?rxy=0.48878513786862926,0.599647266313933&amp;width=768&amp;height=768&amp;format=webp&amp;v=1db1b4ba53c9630 768w" sizes="(min-width: 36em) 510px, min(100vw, 420px)" width="768" height="768" alt="" loading="lazy" decoding="async" />
+                        </div>
+                    <div class="card__textbox absolute absolute-0--b absolute-0--l">
+                        <h2 class="h4">ROOM OFFERS</h2>
+                            <p class="card__subtitle bodyCopy m-xs--b">Great Value Breaks</p>
+                            <a href="https://www.hotelduvin.com/offers/?SelectedCategory=Room&#x2B;offers" class="btn btn--primary" aria-label="View" data-internal_link_component="CardComponent">View</a>
+                    </div>
+            </div>
+            <div class="card">
+                        <div class="card__img">
+                            <img src="/media/ncnnqsld/chateaubriand.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1da29d246b021b0" srcset="/media/ncnnqsld/chateaubriand.jpg?width=320&amp;height=320&amp;format=webp&amp;v=1da29d246b021b0 320w, /media/ncnnqsld/chateaubriand.jpg?width=400&amp;height=400&amp;format=webp&amp;v=1da29d246b021b0 400w, /media/ncnnqsld/chateaubriand.jpg?width=480&amp;height=480&amp;format=webp&amp;v=1da29d246b021b0 480w, /media/ncnnqsld/chateaubriand.jpg?width=640&amp;height=640&amp;format=webp&amp;v=1da29d246b021b0 640w, /media/ncnnqsld/chateaubriand.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1da29d246b021b0 768w" sizes="(min-width: 36em) 510px, min(100vw, 420px)" width="768" height="768" alt="" loading="lazy" decoding="async" />
+                        </div>
+                    <div class="card__textbox absolute absolute-0--b absolute-0--l">
+                        <h2 class="h4">DINING OFFERS</h2>
+                            <p class="card__subtitle bodyCopy m-xs--b">To Suit All Occasions</p>
+                            <a href="https://www.hotelduvin.com/offers/?SelectedCategory=Food&#x2B;%26&#x2B;Drink" class="btn btn--primary" aria-label="View" data-internal_link_component="CardComponent">View</a>
+                    </div>
+            </div>
+    </div>
+</div>
+<div class="box-image">
+        <div class="box-image__img">
+                    <picture><source height="960" media="(min-width: 62em)" sizes="max(100vw, 1300px)" srcset="/media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=320&amp;height=160&amp;format=webp&amp;v=1db40bd73ab62d0 320w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=400&amp;height=200&amp;format=webp&amp;v=1db40bd73ab62d0 400w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=480&amp;height=240&amp;format=webp&amp;v=1db40bd73ab62d0 480w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=640&amp;height=320&amp;format=webp&amp;v=1db40bd73ab62d0 640w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=768&amp;height=384&amp;format=webp&amp;v=1db40bd73ab62d0 768w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=960&amp;height=480&amp;format=webp&amp;v=1db40bd73ab62d0 960w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=1200&amp;height=600&amp;format=webp&amp;v=1db40bd73ab62d0 1200w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=1440&amp;height=720&amp;format=webp&amp;v=1db40bd73ab62d0 1440w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=1680&amp;height=840&amp;format=webp&amp;v=1db40bd73ab62d0 1680w, /media/gd2dqm55/img_2896.jpg?cc=0,0.25828154452609764,0,0.07571714525865622&amp;width=1920&amp;height=960&amp;format=webp&amp;v=1db40bd73ab62d0 1920w" width="1920" /><source height="1200" media="(min-width: 36em)" sizes="max(100vw, 650px)" srcset="/media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=320&amp;height=320&amp;format=webp&amp;v=1db40bd73ab62d0 320w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=400&amp;height=400&amp;format=webp&amp;v=1db40bd73ab62d0 400w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=480&amp;height=480&amp;format=webp&amp;v=1db40bd73ab62d0 480w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=640&amp;height=640&amp;format=webp&amp;v=1db40bd73ab62d0 640w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=768&amp;height=768&amp;format=webp&amp;v=1db40bd73ab62d0 768w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=960&amp;height=960&amp;format=webp&amp;v=1db40bd73ab62d0 960w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=1200&amp;height=1200&amp;format=webp&amp;v=1db40bd73ab62d0 1200w" width="1200" /><img src="/media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=960&amp;height=960&amp;format=webp&amp;v=1db40bd73ab62d0" srcset="/media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=320&amp;height=320&amp;format=webp&amp;v=1db40bd73ab62d0 320w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=400&amp;height=400&amp;format=webp&amp;v=1db40bd73ab62d0 400w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=480&amp;height=480&amp;format=webp&amp;v=1db40bd73ab62d0 480w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=640&amp;height=640&amp;format=webp&amp;v=1db40bd73ab62d0 640w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=768&amp;height=768&amp;format=webp&amp;v=1db40bd73ab62d0 768w, /media/gd2dqm55/img_2896.jpg?rxy=0.6542058827170923,0.6715370493678304&amp;width=960&amp;height=960&amp;format=webp&amp;v=1db40bd73ab62d0 960w" sizes="max(100vw, 500px)" width="960" height="960" alt="" loading="lazy" decoding="async" /></picture>
+
+        </div>
+    <div class="box-image__text-box">
+        <h2 class="h2">Festive Moments, Thoughtfully Crafted <span class="header-stencil display--b"></span></h2>
+            <h3 class="h3">This Christmas 2026, discover a season of indulgent stays, sparkling celebrations and memorable moments.</h3>
+            <a data-internal_link_component="BoxAndImageComponent"
+               href="/christmas/"
+               class="btn btn--primary-alt"
+               aria-label="Unwrap the season">
+                Unwrap the season
+            </a>
+    </div>
+</div>
+
+<div class="outer-margin--y cards-container">
+
+    <div class="section-header relative zIndex-2">
+        <h2 class="h2 header-stencil">Explore </h2>
+        <hr class="hr--short">
+        <img src="/assets/images/h2-blob.svg" alt="Banner Blob" class="mal-h2-blob" />
+    </div>
+
+    <div class="cards">
+            <div class="card">
+                        <div class="card__img">
+                            <img src="/media/qslnv5ny/henley_cabaret_meeting-3.jpg?cc=0.26617315707367184,0,0.0675398443068241,0&amp;width=768&amp;height=768&amp;format=webp&amp;v=1dca0dcb92fa930" srcset="/media/qslnv5ny/henley_cabaret_meeting-3.jpg?cc=0.26617315707367184,0,0.0675398443068241,0&amp;width=320&amp;height=320&amp;format=webp&amp;v=1dca0dcb92fa930 320w, /media/qslnv5ny/henley_cabaret_meeting-3.jpg?cc=0.26617315707367184,0,0.0675398443068241,0&amp;width=400&amp;height=400&amp;format=webp&amp;v=1dca0dcb92fa930 400w, /media/qslnv5ny/henley_cabaret_meeting-3.jpg?cc=0.26617315707367184,0,0.0675398443068241,0&amp;width=480&amp;height=480&amp;format=webp&amp;v=1dca0dcb92fa930 480w, /media/qslnv5ny/henley_cabaret_meeting-3.jpg?cc=0.26617315707367184,0,0.0675398443068241,0&amp;width=640&amp;height=640&amp;format=webp&amp;v=1dca0dcb92fa930 640w, /media/qslnv5ny/henley_cabaret_meeting-3.jpg?cc=0.26617315707367184,0,0.0675398443068241,0&amp;width=768&amp;height=768&amp;format=webp&amp;v=1dca0dcb92fa930 768w" sizes="(min-width: 36em) 510px, min(100vw, 420px)" width="768" height="768" alt="" loading="lazy" decoding="async" />
+                        </div>
+                    <div class="card__textbox absolute absolute-0--b absolute-0--l">
+                        <h2 class="h4">Meetings</h2>
+                            <p class="card__subtitle bodyCopy m-xs--b">Delivering Style &amp; Substance</p>
+                            <a href="/meetings/" class="btn btn--primary" aria-label="Find out more" data-internal_link_component="CardComponent">Find out more</a>
+                    </div>
+            </div>
+            <div class="card">
+                        <div class="card__img">
+                            <img src="/media/reubwpt0/hdv-brighton-private-dining-1.jpg?rxy=0.648,0.5195195195195195&amp;width=768&amp;height=768&amp;format=webp&amp;v=1da2de3abad2c10" srcset="/media/reubwpt0/hdv-brighton-private-dining-1.jpg?rxy=0.648,0.5195195195195195&amp;width=320&amp;height=320&amp;format=webp&amp;v=1da2de3abad2c10 320w, /media/reubwpt0/hdv-brighton-private-dining-1.jpg?rxy=0.648,0.5195195195195195&amp;width=400&amp;height=400&amp;format=webp&amp;v=1da2de3abad2c10 400w, /media/reubwpt0/hdv-brighton-private-dining-1.jpg?rxy=0.648,0.5195195195195195&amp;width=480&amp;height=480&amp;format=webp&amp;v=1da2de3abad2c10 480w, /media/reubwpt0/hdv-brighton-private-dining-1.jpg?rxy=0.648,0.5195195195195195&amp;width=640&amp;height=640&amp;format=webp&amp;v=1da2de3abad2c10 640w, /media/reubwpt0/hdv-brighton-private-dining-1.jpg?rxy=0.648,0.5195195195195195&amp;width=768&amp;height=768&amp;format=webp&amp;v=1da2de3abad2c10 768w" sizes="(min-width: 36em) 510px, min(100vw, 420px)" width="768" height="768" alt="A dining room featuring a spacious table and chairs." loading="lazy" decoding="async" />
+                        </div>
+                    <div class="card__textbox absolute absolute-0--b absolute-0--l">
+                        <h2 class="h4">Private Dining</h2>
+                            <p class="card__subtitle bodyCopy m-xs--b">Characterful Surroundings</p>
+                            <a href="/food-drink/private-dining/" class="btn btn--primary" aria-label="Find out more" data-internal_link_component="CardComponent">Find out more</a>
+                    </div>
+            </div>
+            <div class="card">
+                        <div class="card__img">
+                            <img src="/media/uy3ap2k4/hdv-wedding-table-setting.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1dad55d219049f0" srcset="/media/uy3ap2k4/hdv-wedding-table-setting.jpg?width=320&amp;height=320&amp;format=webp&amp;v=1dad55d219049f0 320w, /media/uy3ap2k4/hdv-wedding-table-setting.jpg?width=400&amp;height=400&amp;format=webp&amp;v=1dad55d219049f0 400w, /media/uy3ap2k4/hdv-wedding-table-setting.jpg?width=480&amp;height=480&amp;format=webp&amp;v=1dad55d219049f0 480w, /media/uy3ap2k4/hdv-wedding-table-setting.jpg?width=640&amp;height=640&amp;format=webp&amp;v=1dad55d219049f0 640w, /media/uy3ap2k4/hdv-wedding-table-setting.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1dad55d219049f0 768w" sizes="(min-width: 36em) 510px, min(100vw, 420px)" width="768" height="768" alt="" loading="lazy" decoding="async" />
+                        </div>
+                    <div class="card__textbox absolute absolute-0--b absolute-0--l">
+                        <h2 class="h4">Weddings</h2>
+                            <p class="card__subtitle bodyCopy m-xs--b">Your Perfect Day Realised</p>
+                            <a href="/weddings/" class="btn btn--primary" aria-label="Find out more" data-internal_link_component="CardComponent">Find out more</a>
+                    </div>
+            </div>
+            <div class="card">
+                        <div class="card__img">
+                            <img src="/media/vh0flz5k/hdv-wines-5.jpg?rxy=0.779877559729701,0.5008818342151675&amp;width=768&amp;height=768&amp;format=webp&amp;v=1d98fdf70f20b10" srcset="/media/vh0flz5k/hdv-wines-5.jpg?rxy=0.779877559729701,0.5008818342151675&amp;width=320&amp;height=320&amp;format=webp&amp;v=1d98fdf70f20b10 320w, /media/vh0flz5k/hdv-wines-5.jpg?rxy=0.779877559729701,0.5008818342151675&amp;width=400&amp;height=400&amp;format=webp&amp;v=1d98fdf70f20b10 400w, /media/vh0flz5k/hdv-wines-5.jpg?rxy=0.779877559729701,0.5008818342151675&amp;width=480&amp;height=480&amp;format=webp&amp;v=1d98fdf70f20b10 480w, /media/vh0flz5k/hdv-wines-5.jpg?rxy=0.779877559729701,0.5008818342151675&amp;width=640&amp;height=640&amp;format=webp&amp;v=1d98fdf70f20b10 640w, /media/vh0flz5k/hdv-wines-5.jpg?rxy=0.779877559729701,0.5008818342151675&amp;width=768&amp;height=768&amp;format=webp&amp;v=1d98fdf70f20b10 768w" sizes="(min-width: 36em) 510px, min(100vw, 420px)" width="768" height="768" alt="" loading="lazy" decoding="async" />
+                        </div>
+                    <div class="card__textbox absolute absolute-0--b absolute-0--l">
+                        <h2 class="h4">Events</h2>
+                            <p class="card__subtitle bodyCopy m-xs--b">Memorable Experiences</p>
+                            <a href="https://www.eventbrite.co.uk/cc/hotel-du-vin-1490369" class="btn btn--primary" aria-label="View all" data-internal_link_component="CardComponent">View all</a>
+                    </div>
+            </div>
+    </div>
+</div>
+<div class="box-image">
+        <div class="box-image__img">
+                    <picture><source height="960" media="(min-width: 62em)" sizes="max(100vw, 1300px)" srcset="/media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=320&amp;height=160&amp;format=webp&amp;v=1db1b4ba5b08db0 320w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=400&amp;height=200&amp;format=webp&amp;v=1db1b4ba5b08db0 400w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=480&amp;height=240&amp;format=webp&amp;v=1db1b4ba5b08db0 480w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=640&amp;height=320&amp;format=webp&amp;v=1db1b4ba5b08db0 640w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=768&amp;height=384&amp;format=webp&amp;v=1db1b4ba5b08db0 768w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=960&amp;height=480&amp;format=webp&amp;v=1db1b4ba5b08db0 960w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=1200&amp;height=600&amp;format=webp&amp;v=1db1b4ba5b08db0 1200w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=1440&amp;height=720&amp;format=webp&amp;v=1db1b4ba5b08db0 1440w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=1680&amp;height=840&amp;format=webp&amp;v=1db1b4ba5b08db0 1680w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=1920&amp;height=960&amp;format=webp&amp;v=1db1b4ba5b08db0 1920w" width="1920" /><source height="1200" media="(min-width: 36em)" sizes="max(100vw, 650px)" srcset="/media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=320&amp;height=320&amp;format=webp&amp;v=1db1b4ba5b08db0 320w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=400&amp;height=400&amp;format=webp&amp;v=1db1b4ba5b08db0 400w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=480&amp;height=480&amp;format=webp&amp;v=1db1b4ba5b08db0 480w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=640&amp;height=640&amp;format=webp&amp;v=1db1b4ba5b08db0 640w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1db1b4ba5b08db0 768w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=960&amp;height=960&amp;format=webp&amp;v=1db1b4ba5b08db0 960w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=1200&amp;height=1200&amp;format=webp&amp;v=1db1b4ba5b08db0 1200w" width="1200" /><img src="/media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=960&amp;height=960&amp;format=webp&amp;v=1db1b4ba5b08db0" srcset="/media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=320&amp;height=320&amp;format=webp&amp;v=1db1b4ba5b08db0 320w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=400&amp;height=400&amp;format=webp&amp;v=1db1b4ba5b08db0 400w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=480&amp;height=480&amp;format=webp&amp;v=1db1b4ba5b08db0 480w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=640&amp;height=640&amp;format=webp&amp;v=1db1b4ba5b08db0 640w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1db1b4ba5b08db0 768w, /media/ap4jqcr4/autumn-half-term-bliss-hp-banner.jpg?width=960&amp;height=960&amp;format=webp&amp;v=1db1b4ba5b08db0 960w" sizes="max(100vw, 500px)" width="960" height="960" alt="" loading="lazy" decoding="async" /></picture>
+
+        </div>
+    <div class="box-image__text-box">
+        <h2 class="h2">GREAT VALUE VOUCHERS <span class="header-stencil display--b"></span></h2>
+            <h3 class="h3">Overnight Packages &amp; Dining Promotions</h3>
+            <a data-internal_link_component="BoxAndImageComponent"
+               href="https://hotel-du-vin.vouchercart.com/app/"
+               class="btn btn--primary-alt"
+               aria-label="View all">
+                View all
+            </a>
+    </div>
+</div>
+
+<div class="banner">
+        <picture><source height="720" media="(min-width: 36em)" sizes="(min-width: 62em) 100vw, 130vw" srcset="/media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=320&amp;height=160&amp;format=webp&amp;v=1dc5f9947efb8c0 320w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=400&amp;height=200&amp;format=webp&amp;v=1dc5f9947efb8c0 400w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=480&amp;height=240&amp;format=webp&amp;v=1dc5f9947efb8c0 480w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=640&amp;height=320&amp;format=webp&amp;v=1dc5f9947efb8c0 640w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=768&amp;height=384&amp;format=webp&amp;v=1dc5f9947efb8c0 768w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=960&amp;height=480&amp;format=webp&amp;v=1dc5f9947efb8c0 960w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=1200&amp;height=600&amp;format=webp&amp;v=1dc5f9947efb8c0 1200w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=1440&amp;height=720&amp;format=webp&amp;v=1dc5f9947efb8c0 1440w" width="1440" /><img class="bg-img zIndex-0" src="/media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=960&amp;height=480&amp;format=webp&amp;v=1dc5f9947efb8c0" srcset="/media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=320&amp;height=160&amp;format=webp&amp;v=1dc5f9947efb8c0 320w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=400&amp;height=200&amp;format=webp&amp;v=1dc5f9947efb8c0 400w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=480&amp;height=240&amp;format=webp&amp;v=1dc5f9947efb8c0 480w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=640&amp;height=320&amp;format=webp&amp;v=1dc5f9947efb8c0 640w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=768&amp;height=384&amp;format=webp&amp;v=1dc5f9947efb8c0 768w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=960&amp;height=480&amp;format=webp&amp;v=1dc5f9947efb8c0 960w, /media/yxufjfz5/31066_hdv_soci&#xE9;t&#xE9;_du_vin_web_banner_static.jpg?width=1200&amp;height=600&amp;format=webp&amp;v=1dc5f9947efb8c0 1200w" sizes="150vw" width="960" height="480" alt="" loading="lazy" decoding="async" /></picture>
+    <div class="banner__wrapper relative zIndex-2">
+
+        <img src="/assets/images/banner-blob.svg" alt="Banner Blob" class="banner__blob" />
+        <div class="banner__content">
+            <h2 class="h2 banner__title header-stencil">Soci&#xE9;t&#xE9; du Vin</h2>
+            <hr>
+            <p class="banner__subtitle">
+                Join the Soci&#xE9;t&#xE9;
+            </p>
+            <div class="banner__actions">
+                <a 
+                    data-internal_link_component="FullWidthBannerComponent"
+                    href="/societe-du-vin/" 
+                    class="btn btn--primary"
+                    aria-label="Register Today">
+                    Register Today
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="banner">
+        <picture><source height="960" media="(min-width: 36em)" sizes="(min-width: 62em) 100vw, 130vw" srcset="/media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=320&amp;height=160&amp;format=webp&amp;v=1da2f6bf5faa020 320w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=400&amp;height=200&amp;format=webp&amp;v=1da2f6bf5faa020 400w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=480&amp;height=240&amp;format=webp&amp;v=1da2f6bf5faa020 480w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=640&amp;height=320&amp;format=webp&amp;v=1da2f6bf5faa020 640w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=768&amp;height=384&amp;format=webp&amp;v=1da2f6bf5faa020 768w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=960&amp;height=480&amp;format=webp&amp;v=1da2f6bf5faa020 960w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=1200&amp;height=600&amp;format=webp&amp;v=1da2f6bf5faa020 1200w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=1440&amp;height=720&amp;format=webp&amp;v=1da2f6bf5faa020 1440w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=1680&amp;height=840&amp;format=webp&amp;v=1da2f6bf5faa020 1680w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=1920&amp;height=960&amp;format=webp&amp;v=1da2f6bf5faa020 1920w" width="1920" /><img class="bg-img zIndex-0" src="/media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=960&amp;height=480&amp;format=webp&amp;v=1da2f6bf5faa020" srcset="/media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=320&amp;height=160&amp;format=webp&amp;v=1da2f6bf5faa020 320w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=400&amp;height=200&amp;format=webp&amp;v=1da2f6bf5faa020 400w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=480&amp;height=240&amp;format=webp&amp;v=1da2f6bf5faa020 480w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=640&amp;height=320&amp;format=webp&amp;v=1da2f6bf5faa020 640w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=768&amp;height=384&amp;format=webp&amp;v=1da2f6bf5faa020 768w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=960&amp;height=480&amp;format=webp&amp;v=1da2f6bf5faa020 960w, /media/gofj12fv/hdv-exeter-spa-3.png?cc=0,0.12460341975774443,0,0.1252071564656332&amp;width=1200&amp;height=600&amp;format=webp&amp;v=1da2f6bf5faa020 1200w" sizes="150vw" width="960" height="480" alt="A woman receiving a facial massage at a spa." loading="lazy" decoding="async" /></picture>
+    <div class="banner__wrapper relative zIndex-2">
+
+        <img src="/assets/images/banner-blob.svg" alt="Banner Blob" class="banner__blob" />
+        <div class="banner__content">
+            <h2 class="h2 banner__title header-stencil">An Exclusive Escape for Rest</h2>
+            <hr>
+            <p class="banner__subtitle">
+                
+            </p>
+            <div class="banner__actions">
+                <a 
+                    data-internal_link_component="FullWidthBannerComponent"
+                    href="/spa/" 
+                    class="btn btn--primary"
+                    aria-label="View Spa Experiences">
+                    View Spa Experiences
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="hero min-h--500 newsletter">
+                <picture><source height="960" media="(min-width: 62em)" sizes="max(100vw, 1340px)" srcset="/media/z5vnfzwc/home-page-footer-image.jpg?width=320&amp;height=160&amp;format=webp&amp;v=1d997ac6b7c0800 320w, /media/z5vnfzwc/home-page-footer-image.jpg?width=400&amp;height=200&amp;format=webp&amp;v=1d997ac6b7c0800 400w, /media/z5vnfzwc/home-page-footer-image.jpg?width=480&amp;height=240&amp;format=webp&amp;v=1d997ac6b7c0800 480w, /media/z5vnfzwc/home-page-footer-image.jpg?width=640&amp;height=320&amp;format=webp&amp;v=1d997ac6b7c0800 640w, /media/z5vnfzwc/home-page-footer-image.jpg?width=768&amp;height=384&amp;format=webp&amp;v=1d997ac6b7c0800 768w, /media/z5vnfzwc/home-page-footer-image.jpg?width=960&amp;height=480&amp;format=webp&amp;v=1d997ac6b7c0800 960w, /media/z5vnfzwc/home-page-footer-image.jpg?width=1200&amp;height=600&amp;format=webp&amp;v=1d997ac6b7c0800 1200w, /media/z5vnfzwc/home-page-footer-image.jpg?width=1440&amp;height=720&amp;format=webp&amp;v=1d997ac6b7c0800 1440w, /media/z5vnfzwc/home-page-footer-image.jpg?width=1680&amp;height=840&amp;format=webp&amp;v=1d997ac6b7c0800 1680w, /media/z5vnfzwc/home-page-footer-image.jpg?width=1920&amp;height=960&amp;format=webp&amp;v=1d997ac6b7c0800 1920w" width="1920" /><source height="1200" media="(min-width: 36em)" sizes="max(100vw, 670px)" srcset="/media/z5vnfzwc/home-page-footer-image.jpg?width=320&amp;height=320&amp;format=webp&amp;v=1d997ac6b7c0800 320w, /media/z5vnfzwc/home-page-footer-image.jpg?width=400&amp;height=400&amp;format=webp&amp;v=1d997ac6b7c0800 400w, /media/z5vnfzwc/home-page-footer-image.jpg?width=480&amp;height=480&amp;format=webp&amp;v=1d997ac6b7c0800 480w, /media/z5vnfzwc/home-page-footer-image.jpg?width=640&amp;height=640&amp;format=webp&amp;v=1d997ac6b7c0800 640w, /media/z5vnfzwc/home-page-footer-image.jpg?width=768&amp;height=768&amp;format=webp&amp;v=1d997ac6b7c0800 768w, /media/z5vnfzwc/home-page-footer-image.jpg?width=960&amp;height=960&amp;format=webp&amp;v=1d997ac6b7c0800 960w, /media/z5vnfzwc/home-page-footer-image.jpg?width=1200&amp;height=1200&amp;format=webp&amp;v=1d997ac6b7c0800 1200w" width="1200" /><img class="bg-img" src="/media/z5vnfzwc/home-page-footer-image.jpg?width=766&amp;height=1362&amp;format=webp&amp;v=1d997ac6b7c0800" srcset="/media/z5vnfzwc/home-page-footer-image.jpg?width=320&amp;height=569&amp;format=webp&amp;v=1d997ac6b7c0800 320w, /media/z5vnfzwc/home-page-footer-image.jpg?width=400&amp;height=711&amp;format=webp&amp;v=1d997ac6b7c0800 400w, /media/z5vnfzwc/home-page-footer-image.jpg?width=480&amp;height=853&amp;format=webp&amp;v=1d997ac6b7c0800 480w, /media/z5vnfzwc/home-page-footer-image.jpg?width=640&amp;height=1138&amp;format=webp&amp;v=1d997ac6b7c0800 640w, /media/z5vnfzwc/home-page-footer-image.jpg?width=766&amp;height=1362&amp;format=webp&amp;v=1d997ac6b7c0800 766w" sizes="max(100vw, 410px)" width="766" height="1362" alt="" loading="lazy" decoding="async" /></picture>
+
+    <div class="hero__content relative zIndex-2">
+        <p class="h1 font-size--xxl-xxxl hero__title">Don&#x27;t miss out <span class="header-stencil display--b"></span></p>
+            <p class="center-text hero__subtitle">
+                Enjoy early access to offers and selected experiences
+            </p>
+            <a href="/account/register/" class="btn btn--primary btn--wide">
+                Sign Up
+            </a>
+        <div class="hero__social-icons">
+            <div class="icon-container">
+                <a href="https://www.facebook.com/hdv.brand" 
+                    title="Facebook" 
+                    class="icon-facebook" 
+                    data-track-element
+                    data-event-category="External Links"
+                    data-event-action="Click"
+                    data-event-label="Facebook Footer link">
+                </a> 
+            </div>
+            <div class="icon-container">
+                <a href="https://www.instagram.com/hotelduvin/#" 
+                    title="instagram" 
+                    class="icon-instagram" 
+                    target="_blank"
+                    data-track-element
+                    data-event-category="External Links"
+                    data-event-action="Click"
+                    data-event-label="instagram Footer link">
+                </a>
+            </div>
+        </div>
+    </div>
+</div></div>
+
+
+        </main>
+
+        <div class="main-nav-bg" js-main-nav></div>
+    <nav class="main-nav" role="navigation">
+        <div class="main-nav__inner" js-data-main-nav-bg>
+            <div class="menu-container">    
+                <div class="menu-level menu-level--main">
+                    <div class="menu-level-trigger">
+                        <div class="menu-level-trigger__inner">
+                            <div class="menu-level-trigger__text-container">
+                                <span class="icon icon-arrow_left m-sm--t"></span>
+                                <p class="menu-level-trigger__text">
+                                    <span class="font-family-header weight--heavy p-sm--x font-size-14 uppercase menu-level-trigger__text-value">Hotel Du Vin</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-level__inner menu-level__inner--main-level">
+                        <div class="menu-level__search">
+                            <div class="relative m-sm--t" js-data-mobile-search>
+                                <span class="mobile-search-icon hidden icon icon-search " js-data-mobile-search-icon></span>
+                            </div>
+                        </div>
+                            <a href="/" class="menu__home-icon only-mobile" title="Home" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Home">
+                                <img src="/assets/images/home.svg" alt="Home" class="home-icon-svg" />
+                            </a>
+                        <div class="menu-section menu-section--location js-location-sections-container">
+                            <div class="section-header relative zIndex-2 m-0--t m-0--b">
+                            <a href="/locations/" class="h4 header-stencil text-color--primary menu-section__title" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Locations">
+                                Locations
+                            </a>
+                            <img src="/assets/images/blob-2.svg" alt="Banner Blob" class="mal-h2-blob mal-h2-blob--2">
+                            </div>
+                            <ul class="menu-section__inner">
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/birmingham/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Birmingham" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Birmingham">
+                                            Birmingham
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/brighton/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Brighton" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Brighton">
+                                            Brighton
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/bristol-avon-gorge/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Bristol Avon Gorge" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Bristol Avon Gorge">
+                                            Bristol Avon Gorge
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/bristol-city-centre/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Bristol City Centre" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Bristol City Centre">
+                                            Bristol City Centre
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/cambridge/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Cambridge" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Cambridge">
+                                            Cambridge
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/cheltenham/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Cheltenham" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Cheltenham">
+                                            Cheltenham
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/edinburgh/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Edinburgh" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Edinburgh">
+                                            Edinburgh
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/exeter/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Exeter" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Exeter">
+                                            Exeter
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/glasgow/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Glasgow" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Glasgow">
+                                            Glasgow
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/harrogate/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Harrogate" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Harrogate">
+                                            Harrogate
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/henley-on-thames/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Henley-on-Thames" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Henley-on-Thames">
+                                            Henley-on-Thames
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/newcastle/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Newcastle" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Newcastle">
+                                            Newcastle
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/poole/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Poole" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Poole">
+                                            Poole
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/st-andrews/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about St Andrews" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="St Andrews">
+                                            St Andrews
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/stratford-upon-avon/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Stratford-upon-Avon" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Stratford-upon-Avon">
+                                            Stratford-upon-Avon
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/tunbridge-wells/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Tunbridge Wells" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Tunbridge Wells">
+                                            Tunbridge Wells
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/wimbledon/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Wimbledon" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Wimbledon">
+                                            Wimbledon
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/winchester/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Winchester" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Winchester">
+                                            Winchester
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/locations/york/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about York" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="York">
+                                            York
+                                        </a>
+                                    </li>
+                                <li class="p-sm--y menu-section__expanding-item js-location-section-expander">
+                                    <a class="font-family-header weight--heavy font-size-14 p-sm--x text-color--primary uppercase menu-section__item-name" href="#loactions-shower">
+                                        <span class="menu-section__expanding-item-text">
+                                            Show all <span class="icon icon-arrow_right"></span>
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="menu-section">
+                                <div class="section-header relative zIndex-2 m-0--t m-sm--b">
+                                <a class="h4 header-stencil text-color--primary menu-section__title" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Explore Hotel Du Vin">
+                                    Explore Hotel Du Vin
+                                </a>
+                                <img src="/assets/images/blob-3.svg" alt="Banner Blob" class="mal-h2-blob mal-h2-blob--3">
+                                </div>
+                            <ul class="menu-section__inner">
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/food-drink/wine/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Wine" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Wine">
+                                            Wine
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/food-drink/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Food &amp; Drink" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Food &amp; Drink">
+                                            Food &amp; Drink
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/meetings/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Meetings" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Meetings">
+                                            Meetings
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/food-drink/private-dining/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Private Dining" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Private Dining">
+                                            Private Dining
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/weddings/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Weddings" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Weddings">
+                                            Weddings
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/spa/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Spa" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Spa">
+                                            Spa
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/meetings/corporate-retreat/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Corporate Retreat" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Corporate Retreat">
+                                            Corporate Retreat
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/christmas/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Christmas" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Christmas">
+                                            Christmas
+                                        </a>
+                                    </li>
+                            </ul>                       
+                        </div>
+                        <div class="menu-section">
+                                <div class="section-header relative zIndex-2 m-0--t m-sm--b">
+                                    <a href="/offers/" class="h4 header-stencil text-color--primary menu-section__title" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Seasonal Offers">
+                                        Seasonal Offers
+                                    </a>
+                                <img src="/assets/images/banner-blob.svg" alt="Banner Blob" class="mal-h2-blob mal-h2-blob--4">
+                                </div>
+
+                            <ul class="menu-section__inner">
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/offers/?SelectedCategory=Room&#x2B;offers" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Room Offers" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Room Offers">
+                                            Room Offers
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/offers/?SelectedCategory=Food&#x2B;%26&#x2B;Drink" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Dining Offers" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Dining Offers">
+                                            Dining Offers
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="https://www.hotelduvin.com/offers/?SelectedCategory=Private&#x2B;Dining&#x2B;Offers" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Private Dining" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Private Dining">
+                                            Private Dining
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/dinner-bed-breakfast/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Dinner, Bed &amp; Breakfast" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Dinner, Bed &amp; Breakfast">
+                                            Dinner, Bed &amp; Breakfast
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/new-years-eve/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about New Year&#x27;s Eve" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="New Year&#x27;s Eve">
+                                            New Year&#x27;s Eve
+                                        </a>
+                                    </li>
+                            </ul>
+                        </div>
+                        <div class="menu-section last-section">
+                                <div class="section-header relative zIndex-2 m-0--t m-sm--b">
+                                    <a class="h4 header-stencil text-color--primary menu-section__title" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Additional Information">
+                                        Additional Information
+                                    </a>
+                                 <img src="/assets/images/banner-blob.svg" alt="Banner Blob" class="mal-h2-blob mal-h2-blob--5">
+                                </div>
+
+                            <ul class="menu-section__inner">
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/societe-du-vin/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Soci&#xE9;t&#xE9; du Vin" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Soci&#xE9;t&#xE9; du Vin">
+                                            Soci&#xE9;t&#xE9; du Vin
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/blog/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Blog" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Blog">
+                                            Blog
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/careers/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Careers" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Careers">
+                                            Careers
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/faq-page/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about FAQ page" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="FAQ page">
+                                            FAQ page
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/lost-and-found/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Lost and Found" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Lost and Found">
+                                            Lost and Found
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/privacy-notice/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Privacy Notice" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Privacy Notice">
+                                            Privacy Notice
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/other-important-stuff/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Other Important Stuff" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Other Important Stuff">
+                                            Other Important Stuff
+                                        </a>
+                                    </li>
+                                    <li class="p-sm--y menu-section__item menu-section__item--main-level">
+                                        <a href="/contact-us/" class="font-family-header weight--heavy font-size-14 p-sm--x  uppercase menu-section__item-name text-color--primary" aria-label="Read more about Contact Us" data-track-element="" data-event-category="Menu" data-event-action="Link click" data-event-label="Contact Us">
+                                            Contact Us
+                                        </a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Contextual Navigation -->
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+<footer class="section--themed">
+
+    <div class="diamond js-back-to-top-brand">
+        <a 
+            link-type="Custom" 
+            href="#" 
+            aria-label="Back to top of page" 
+            data-internal_link_component="Back to Top" 
+            >
+            <div class="diamond__container">
+                <span></span>
+                <p class="h5 font-size--sm weight--demi">Top</p>
+            </div>
+        </a>
+    </div>
+
+    
+
+    <div class="footer bg-secondary">
+
+        <div class="footer__logos">
+                <div class="footer__logo">
+                    <a href="/" class="display--b" aria-label="Back to homepage">
+                        <img src="/media/ml2bviuq/hdv_web_logo_lock_up-02.svg" class="h--100" width="228" height="95" alt="Logo" loading="lazy" decoding="async" />
+                    </a>
+                </div>
+        </div>
+
+        <div class="accordion accordion-active">
+            <div class="accordion__btn">
+                <h2 class="h6 weight--demi">Quick Links</h2>
+                <span></span>
+            </div>
+                <ul class="font-body font-size-16">
+                        <li>
+                        <a href="/societe-du-vin/" aria-label="Soci&#xE9;t&#xE9; du Vin">Soci&#xE9;t&#xE9; du Vin</a>
+                        </li>
+                        <li>
+                        <a href="/account/sign-in/#" aria-label="Your Account">Your Account</a>
+                        </li>
+                        <li>
+                        <a href="/faq-page/#" aria-label="FAQs">FAQs</a>
+                        </li>
+                        <li>
+                        <a href="/other-important-stuff/about-us/#" aria-label="About Us">About Us</a>
+                        </li>
+                        <li>
+                        <a href="/careers/#" aria-label="Careers">Careers</a>
+                        </li>
+                        <li>
+                        <a href="/blog/" aria-label="Blog">Blog</a>
+                        </li>
+                        <li>
+                        <a href="/contact-us/" aria-label="Contact Us">Contact Us</a>
+                        </li>
+                </ul>
+        </div>
+
+        <div class="accordion">
+            <div class="accordion__btn">
+                <h2 class="h6 weight--demi">Legal</h2>
+                <span></span>
+            </div>
+                <ul class="font-body font-size-16">
+                        <li><a href="/other-important-stuff/booking-terms-and-conditions/#" aria-label="Booking Terms &amp; Conditions">Booking Terms &amp; Conditions</a></li>
+                        <li><a href="/privacy-notice/#" aria-label="Privacy Notice">Privacy Notice</a></li>
+                        <li><a href="/cookie-notice/" aria-label="Cookie Notice">Cookie Notice</a></li>
+                </ul>
+        </div>
+
+    </div>
+    <div class="bg-secondary center-text p-lg--b">
+
+
+    </div>
+</footer>
+
+<!-- BOOKING TYPE SWITCHER -->
+<div role="tree" js-quickbook-drawer data-room-limit-message="" data-room-limit-href="https://www.hotelduvin.com/group-bookings/" class="quickbook__drawer visually-hidden p-lg--y p-md--x relative quickbook__drawer--seven-rooms">
+    <button js-close-quickbook class="quickbook__close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23"><title>close</title><line x1="0.71" y1="0.71" x2="22.29" y2="22.29" /><line x1="22.29" y1="0.71" x2="0.71" y2="22.29" /></svg></button>
+    <div role="treeitem" title="Book a room" js-quickbook-section id="QuickBookRoom" data-hook="room" class="visually-hidden"></div>
+        <div role="treeitem" title="Book a table" js-quickbook-section id="QuickBookTable" data-hook="table" class="visually-hidden h--100" data-frame-url="https://www.sevenrooms.com/explore/hotelduvingroup/reservations/create/search/?venues=birminghamhotelduvinbistro,brightonhotelduvinbistro,bristolavongorgegoramvincentrestaurant,bristolhotelduvinbistro,cambridgehotelduvinbistro,cheltenhamhotelduvinbistro,edinburghhotelduvinbistro,exeterhotelduvinbistro,glasgowtherestaurantonedevonshiregardens,harrogatehotelduvinbistro,henleyonthameshotelduvinbistro,newcastlehotelduvinbistro,poolehotelduvinbistro,standrewshotelduvinbistro,stratforduponavonhotelduvinbistro,tunbridgewellshotelduvinbistro,wimbledontheorangery,winchesterhotelduvinbistro,yorkhotelduvinbistro"></div>
+    <div role="treeitem"
+         title="Gift voucher"
+         js-quickbook-section
+         id="QuickBookVoucher"
+         data-hook="voucher"
+         data-gift-card-into="Treat someone to a little luxury at any of our hotels with a Hotel Du Vin gift card"
+         data-gift-card-title="GIFT VOUCHER"
+         data-gift-card-btn-Url="https://hotel-du-vin.vouchercart.com/29216/hotel-du-vin-monetary-gift-card"
+         data-gift-card-btn-text="Buy a Gift Card"
+         data-gift-card-btn-target="_blank"
+         data-gift-experiences-into="Select the perfect tailored experience as your gift with an eVoucher."
+         data-gift-experiences-title="GIFT EXPERIENCES"
+         data-gift-experiences-btn-Url="https://hotel-du-vin.vouchercart.com/app/"
+         data-gift-experiences-btn-text="Buy a Gift Experience"
+         data-gift-experiences-btn-target="_blank"
+         class="visually-hidden flex flex-align--center flex-justify--center h--100">
+    </div>
+</div>
+
+<div js-booking-bar class="sticky zIndex-100 p--y-0-1 absolute-0--b w--100 bg-color--textured" style="margin-top: auto;">
+    <div class="flex flex-justify--center gap--0-1 max-w--booking-bar m-auto">
+        <button data-track-element="" class="btn btn--secondary btn--outline-primary flex-item" js-booking-type="room" js-booking-trigger data-event-category="Quick Book Panel" data-event-action="room button click" data-event-label="" type="button">
+            Book a Room
+        </button>
+            <button data-track-element="" class="btn btn--secondary btn--outline-primary flex-item" js-booking-type="table" js-booking-trigger data-event-category="Quick Book Panel" data-event-action="table button click" data-event-label="" type="button">
+                Book a Table
+            </button>
+        <button data-track-element="" class="btn btn--secondary btn--outline-primary flex-item" js-booking-type="voucher" js-booking-trigger data-event-category="Quick Book Panel" data-event-action="voucher button click" data-event-label="" type="button">
+            Buy a Gift
+        </button>
+    </div>
+    <input type="hidden" name="bookingType" value="room" id="hdBookingType" class="bookingType" />
+</div>
+    </div>
+
+    <div js-page-overlay class="fixed absolute-0--t absolute-0--l w--100 h--100 bg-overlay zIndex-5 transition hide-visual" />
+</body>
+</html>
