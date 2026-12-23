@@ -15,7 +15,7 @@ It is built for **hotel-authorised self-audits**: hotels, hotel groups and hospi
 2. In a second or two you get **3 sample audit rows** for fictional hotels: a compliant UK hotel, a US hotel with a hidden $45 per night resort fee, and a UK hotel that adds a 12.5% service charge after the headline price.
 3. Open the **Audit results** table view to see the headline price, fees, taxes, final total, drip gap and flags side by side.
 
-Demo mode makes no web requests, so it is free of side effects and always succeeds. It runs the same extraction and gap math as audit mode.
+Demo mode makes no web requests, so it is free of side effects and always succeeds. Demo rows are never charged. It runs the same extraction and gap math as audit mode.
 
 ## Audit your own booking pages
 
@@ -25,14 +25,27 @@ Demo mode makes no web requests, so it is free of side effects and always succee
 4. Optionally set check-in date, nights, adults, currency and rule set (US or UK). By default they are detected from the page.
 5. Start the run. Each URL becomes exactly one row in the dataset.
 
-The Actor makes **one plain GET request per URL**. It never submits a search form, never logs in and never walks a checkout.
+The Actor first reads each URL with one plain GET request. Guestline and Net Affinity booking pages usually draw their room prices with JavaScript, so when the HTML has no prices the Actor opens the same public results page for your dates in a real browser, reads the prices it shows, and stops. On Guestline it also opens the "Your Booking" summary for the cheapest rate, which is the view a guest sees before entering any details, to read the final total. It is **read-only**: it never clicks Continue Booking, Book or Add, never fills in guest details, never logs in and never reaches a payment page. Requests to checkout or payment steps are blocked inside the browser.
+
+## Pricing
+
+You pay **$0.02 per completed audit row** (event `completed-audit-row`). A row is completed when `auditStatus` is `compliant` or `non_compliant`.
+
+These rows are **free**: demo rows, and any row that is not a finished audit, such as `error` (bad URL, blocked page, timeout), `unsupported_engine`, `needs_booking_url`, `no_prices_found` (including no availability for the dates) and `skipped`. Apify also charges its standard Actor start event per run. The demo run costs nothing in audit-row charges.
+
+| Completed audits | Cost of audit rows |
+|---|---|
+| 10 | $0.20 |
+| 100 | $2.00 |
+| 500 | $10.00 |
 
 ## Supported booking engines
 
 | Engine | Status | Notes |
 |---|---|---|
-| Guestline (booking.eu.guestline.app, *.cloud-reservations.net) | Supported | Reads embedded JSON and labelled HTML price summaries |
-| Net Affinity (app.netaffinity.io) | Supported | Works when prices are in the HTML or embedded JSON. Pages that draw prices only in the browser return `JS_RENDERED_NO_PRICES` |
+| Guestline DBM (booking.eu.guestline.app) | Supported | Reads prices from the HTML when present, otherwise renders the availability results for your dates in a browser and reads the rate prices and the "Your Booking" total |
+| Net Affinity Launchpad (booking pages on the hotel's own domain that load app.netaffinity.io) | Supported | Reads prices from the HTML when present, otherwise renders the results for your dates in a browser and reads the prices labelled "Total Price" |
+| Hart PMS (Cloud-Reservations, *.cloud-reservations.net) | Detected, not supported | Returned as `unsupported_engine` |
 | SynXis, Mews, Cloudbeds, SiteMinder, TravelClick iHotelier, Profitroom, Avvio, Oracle OPERA Cloud widget, Elina | Detected, not supported | Returned as `unsupported_engine` with a short explanation. Nothing is fetched when the URL itself identifies the engine |
 | Proprietary chain engines | Not supported | Returned as `unsupported_engine` |
 
@@ -188,7 +201,9 @@ US government taxes may be shown separately under the FTC rule, so a US page wit
 
 **Why did I get `needs_booking_url`?** You pasted a hotel page, not a priced booking page. Open your booking engine for the dates you want, copy that address and audit it. The row lists booking links the Actor found.
 
-**Why `JS_RENDERED_NO_PRICES`?** The page draws its prices with JavaScript, so the HTML holds no prices. Use a booking-engine URL whose HTML already has the price summary. Browser-rendered audits are not part of this version.
+**Why `JS_RENDERED_NO_PRICES`?** The browser rendered the page but no room price could be read. Check that the URL is the hotel's Guestline or Net Affinity booking page.
+
+**Why `NO_AVAILABILITY`?** The booking page loaded but shows no rooms for the chosen dates and guests. Try another `checkInDate`, or a longer stay for self-catering properties with minimum stays. These rows are not charged.
 
 **Why `BLOCKED`?** The site answered with a bot-protection page or HTTP 403 or 429. Ask your booking engine vendor to allow the audit, or audit a page they permit.
 
@@ -202,7 +217,9 @@ US government taxes may be shown separately under the FTC rule, so a US page wit
 
 ## Limitations
 
-- Version 0.1. The Guestline and Net Affinity readers handle embedded JSON and labelled HTML price summaries. Booking engines change their markup, so confirm results on your own pages before you rely on them, and tell us when a page does not parse.
+- Supported engines are Guestline DBM and Net Affinity Launchpad. Booking engines change their pages, so confirm results on your own pages before you rely on them, and tell us when a page does not parse.
+- Some booking sites show a bot-protection challenge. When the browser cannot get past it, the row says `BLOCKED` and is not charged.
+- The browser audit reads the cheapest offer on the results page and, on Guestline, the booking summary before guest details. Extras a guest adds later, and payment surcharges, are not included.
 - One quote per URL. Pages that show many rooms are reduced to the cheapest offer.
 - Currency conversion is not performed. Amounts stay in the page currency.
 
