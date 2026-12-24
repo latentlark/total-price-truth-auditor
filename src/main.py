@@ -55,7 +55,7 @@ async def main() -> None:
             cfg = parse_config(raw)
             Actor.log.info("Mode %s, %d URLs requested", cfg.mode, len(cfg.urls))
             if cfg.mode == "audit" and cfg.authorized and cfg.urls and not cfg.errors:
-                renderer = BrowserRenderer(concurrency=2, log=Actor.log)
+                renderer = BrowserRenderer(concurrency=int(__import__("os").environ.get("TPA_BCONC", "2")), log=Actor.log)
             summary = await run_audit(cfg, push, httpx_fetch, renderer=renderer,
                                       concurrency=3 if renderer is not None else 4)
         except Exception as exc:  # last resort: never exit non-zero or leave the dataset empty
