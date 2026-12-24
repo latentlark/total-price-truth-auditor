@@ -178,12 +178,6 @@ class BrowserRenderer:
     async def _render(self, url: str, engine: Optional[str], check_in: Optional[date], nights: int, adults: int,
                       timeout: float) -> RenderResult:
         res = RenderResult()
-        t0 = asyncio.get_running_loop().time()
-        stage = ["ctx"]
-        def mark(x):
-            stage[0] = x
-            if self.log:
-                self.log.info("render %s %s %.1fs", url[-40:], x, asyncio.get_running_loop().time() - t0)
         if engine == "guestline" and "guestline.app" in (urlsplit(url).hostname or ""):
             target = guestline_results_url(url, check_in, nights, adults)
         elif engine == "netaffinity":
@@ -192,7 +186,6 @@ class BrowserRenderer:
             target = url
         # Fresh context per URL: no cookies, sessions or baskets carried over from earlier URLs
         # (a shared Guestline basket made later booking summaries show the wrong total at scale).
-        mark("new_context")
         context = await self._browser.new_context(
             locale="en-GB", viewport={"width": 1280, "height": 900}, user_agent=DESKTOP_UA)
         await context.route("**/*", self._route)
@@ -212,10 +205,8 @@ class BrowserRenderer:
         page.on("response", lambda r: pending.append(asyncio.ensure_future(grab(r))))
         try:
             nav_timeout = int(min(timeout, 30.0) * 1000)
-            mark("goto")
             resp = await page.goto(target, wait_until="domcontentloaded", timeout=nav_timeout)
             res.status = resp.status if resp else 0
-            mark("challenge_loop")
             # Cloudflare and similar interstitials can clear themselves after a few seconds in a real browser.
             for _ in range(6):
                 title = (await page.title() or "").lower()
@@ -228,7 +219,6 @@ class BrowserRenderer:
                 pass
             # Only result-specific signals end the wait. Hotel marketing text can contain prices such as
             # "£55 dinner credit", which used to end the wait before the room prices had loaded.
-            mark("marker_wait")
             deadline = asyncio.get_running_loop().time() + min(20.0, max(5.0, timeout / 2))
             while asyncio.get_running_loop().time() < deadline:
                 txt = await page.inner_text("body")
@@ -252,7 +242,6 @@ class BrowserRenderer:
                                 break
                 except Exception:
                     pass
-            mark("read_text")
             res.final_url = page.url
             res.text = await page.inner_text("body")
             res.html = await page.content()
@@ -271,9 +260,8 @@ class BrowserRenderer:
             self.pages_rendered += 1
             return res
         finally:
-            mark("close from " + stage[0])
             try:
-                await asyncio.wait_for(context.close(), timeout=5)
+                await asyncio.wait_for(asyncio.shield(context.close()), timeout=10)
             except Exception:
                 pass
 
