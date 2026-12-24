@@ -147,6 +147,14 @@ def test_js_page_falls_back_to_browser_and_completes():
     cfg = make_cfg(urls=list(MAPPING))
     rr = FakeRenderer(RenderResult(ok=True, status=200, html=(LIVE / "guestline_bhgrothay_live.html").read_text(),
                                    text=GL_TEXT, summary_text=GL_SUMMARY, responses=gl_responses()))
+
+    class ByEngine(FakeRenderer):
+        async def render(self, url, engine, *, check_in, nights, adults, timeout):
+            self.calls.append((url, engine))
+            if engine == "netaffinity":
+                return RenderResult(ok=True, status=200, html="", text=NA_TEXT, summary_text="", responses=[])
+            return self.result
+    rr = ByEngine(rr.result)
     col = Collector()
     summary = asyncio.run(run_audit(cfg, col.push, _live_fetch(MAPPING), per_host_delay=0, renderer=rr))
     assert summary["rows"] == 2
@@ -215,3 +223,33 @@ def test_demo_rows_never_billable():
     col = Collector()
     asyncio.run(run_audit(cfg, col.push, static_fetcher({})))
     assert len(col.rows) == 3 and not any(is_billable(r) for r in col.rows)
+
+
+
+def test_netaffinity_flaky_render_is_retried_once():
+    cfg = make_cfg(urls=["https://www.headlandhotel.co.uk/hotel-booking/"])
+
+    class Flaky(FakeRenderer):
+        async def render(self, url, engine, *, check_in, nights, adults, timeout):
+            self.calls.append((url, engine))
+            if len(self.calls) == 1:
+                return RenderResult(ok=False, status=None, html="", text="", summary_text="", responses=[],
+                                    error_code="TIMEOUT", hint="timeout")
+            return RenderResult(ok=True, status=200, html="", text=NA_TEXT, summary_text="", responses=[])
+
+    rr = Flaky(None)
+    col = Collector()
+    summary = asyncio.run(run_audit(cfg, col.push, _live_fetch(MAPPING), per_host_delay=0, renderer=rr))
+    assert summary["rows"] == 1 and len(rr.calls) == 2
+    assert col.rows[0]["auditStatus"] in ("compliant", "non_compliant")
+    assert "_retried" not in col.rows[0]
+
+
+def test_netaffinity_persistent_timeout_still_one_row_after_retry():
+    cfg = make_cfg(urls=["https://www.headlandhotel.co.uk/hotel-booking/"])
+    rr = FakeRenderer(RenderResult(ok=False, status=None, html="", text="", summary_text="", responses=[],
+                                   error_code="TIMEOUT", hint="timeout"))
+    col = Collector()
+    summary = asyncio.run(run_audit(cfg, col.push, _live_fetch(MAPPING), per_host_delay=0, renderer=rr))
+    assert summary["rows"] == 1 and len(rr.calls) == 2
+    assert col.rows[0]["errorCode"] == "TIMEOUT" and summary.get("completedAuditRows", 0) == 0

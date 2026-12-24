@@ -134,7 +134,9 @@ async def browser_audit(url: str, engine_id: Optional[str], cfg: Config, rendere
     meta = meta or {}
     rr = await renderer.render(url, engine_id, check_in=cfg.check_in, nights=cfg.nights, adults=cfg.adults,
                                timeout=timeout)
-    base_meta = {k: v for k, v in meta.items() if v}
+    base_meta = {k: v for k, v in meta.items() if v and not k.startswith("_")}
+    if not rr.ok and rr.error_code in ("TIMEOUT", "BROWSER_ERROR") and not meta.get("_retried"):
+        return await browser_audit(url, engine_id, cfg, renderer, timeout, meta={**meta, "_retried": True})
     if not rr.ok:
         code = rr.error_code or "BROWSER_ERROR"
         status = STATUS_NO_PRICES if code == "JS_RENDERED_NO_PRICES" else STATUS_ERROR
@@ -170,6 +172,9 @@ async def browser_audit(url: str, engine_id: Optional[str], cfg: Config, rendere
                          "rendering it in a browser.", url=url, status=STATUS_UNSUPPORTED, engine="unknown", **stay)
     if parsed.offer is None:
         code = parsed.code or "NO_PRICES_FOUND"
+        if code == "JS_RENDERED_NO_PRICES" and not meta.get("_retried") and engine_id == "netaffinity":
+            # One retry with a fresh browser context: the widget occasionally does not finish loading.
+            return await browser_audit(url, engine_id, cfg, renderer, timeout, meta={**meta, "_retried": True})
         return error_row(code, parsed.detail or "No price summary was found.", url=url, status=STATUS_NO_PRICES,
                          engine=engine_id, hotelName=name, currency=meta.get("currency"), **stay)
     offer = parsed.offer

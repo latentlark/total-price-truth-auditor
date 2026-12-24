@@ -227,6 +227,21 @@ class BrowserRenderer:
                     break
                 await page.wait_for_timeout(800)
             await page.wait_for_timeout(700)
+            if engine == "netaffinity" and "search/date/" in target:
+                # The widget sometimes stays on its packages view when the dated results route is not picked up.
+                # Re-apply the route once (client-side navigation, still read-only).
+                try:
+                    low = (await page.inner_text("body")).lower()
+                    want = target.split("#!", 1)[1]
+                    if "total price" not in low and not any(m in low for m in NO_AVAIL_MARKERS):
+                        await page.evaluate("h => { window.location.hash = h; }", "!" + want)
+                        for _ in range(15):
+                            await page.wait_for_timeout(800)
+                            low = (await page.inner_text("body")).lower()
+                            if "total price" in low or any(m in low for m in NO_AVAIL_MARKERS):
+                                break
+                except Exception:
+                    pass
             res.final_url = page.url
             res.text = await page.inner_text("body")
             res.html = await page.content()
@@ -246,7 +261,7 @@ class BrowserRenderer:
             return res
         finally:
             try:
-                await context.close()
+                await asyncio.wait_for(context.close(), timeout=5)
             except Exception:
                 pass
 
