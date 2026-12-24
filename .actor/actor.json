@@ -12,5 +12,6 @@
   },
   "readme": "../README.md",
   "defaultMemoryMbytes": 2048,
-  "minMemoryMbytes": 1024
+  "minMemoryMbytes": 1024,
+  "output": "./output_schema.json"
 }

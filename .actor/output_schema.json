@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Total Price Truth Auditor output",
+  "description": "One dataset row per requested booking URL.",
+  "properties": {
+    "audits": {
+      "type": "string",
+      "title": "Audit results",
+      "description": "One row per audited URL with advertised price, final total, drip gap and status.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=audits"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Row counts by status, completed audit rows and charged events.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}
