@@ -77,8 +77,10 @@ async def main() -> None:
             summary["chargeLimitReached"] = True
         await Actor.set_value("SUMMARY", summary)
         by = summary.get("byStatus") or {}
-        done = sum(by.get(s, 0) for s in COMPLETED)
-        msg = f"Done: {pushed} row(s), {done} completed audit(s). Mode {summary.get('mode')}."
+        if summary.get("mode") == "demo":
+            msg = f"Done: {pushed} demo row(s), not charged. Switch mode to audit to check your own booking pages."
+        else:
+            msg = f"Done: {pushed} row(s), {billable} completed audit(s). Mode {summary.get('mode')}."
         if limit_reached:
             msg += " The maximum charge for this run was reached."
         await Actor.set_status_message(msg)

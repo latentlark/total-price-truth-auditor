@@ -20,6 +20,9 @@ from urllib.parse import parse_qs, urlsplit
 BLOCKED_URL_RE = re.compile(r"(checkout|payment|guest-?details|confirm(ation)?|/pay\b|stripe|adyen|worldpay|3ds)", re.I)
 CHALLENGE_MARKERS = ("just a moment", "performing security verification", "cf-chl", "verify you are not a bot",
                      "attention required", "access denied")
+RESULT_MARKERS = ("total for stay", "total price", "per night", "price: low to high")
+NO_AVAIL_MARKERS = ("no available rooms", "no availability", "no rooms available", "there are no available")
+
 DESKTOP_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/140.0.0.0 Safari/537.36")
 
@@ -181,7 +184,12 @@ class BrowserRenderer:
             target = netaffinity_results_url(url, check_in, nights)
         else:
             target = url
-        page = await self._context.new_page()
+        # Fresh context per URL: no cookies, sessions or baskets carried over from earlier URLs
+        # (a shared Guestline basket made later booking summaries show the wrong total at scale).
+        context = await self._browser.new_context(
+            locale="en-GB", viewport={"width": 1280, "height": 900}, user_agent=DESKTOP_UA)
+        await context.route("**/*", self._route)
+        page = await context.new_page()
         pending: List[Any] = []
 
         async def grab(resp) -> None:
@@ -209,16 +217,16 @@ class BrowserRenderer:
                 await page.wait_for_load_state("networkidle", timeout=8000)
             except Exception:
                 pass
-            # Wait for prices or a clear "no availability" message, bounded.
-            deadline = asyncio.get_running_loop().time() + min(12.0, max(3.0, timeout / 3))
+            # Only result-specific signals end the wait. Hotel marketing text can contain prices such as
+            # "£55 dinner credit", which used to end the wait before the room prices had loaded.
+            deadline = asyncio.get_running_loop().time() + min(20.0, max(5.0, timeout / 2))
             while asyncio.get_running_loop().time() < deadline:
                 txt = await page.inner_text("body")
                 low = txt.lower()
-                if re.search(r"[\u00a3$\u20ac]\s?\d", txt) and ("total" in low or "night" in low or "from" in low):
+                if any(m in low for m in RESULT_MARKERS) or any(m in low for m in NO_AVAIL_MARKERS):
                     break
-                if "no available rooms" in low or "no availability" in low or "not available" in low:
-                    break
-                await page.wait_for_timeout(1000)
+                await page.wait_for_timeout(800)
+            await page.wait_for_timeout(700)
             res.final_url = page.url
             res.text = await page.inner_text("body")
             res.html = await page.content()
@@ -238,7 +246,7 @@ class BrowserRenderer:
             return res
         finally:
             try:
-                await page.close()
+                await context.close()
             except Exception:
                 pass
 

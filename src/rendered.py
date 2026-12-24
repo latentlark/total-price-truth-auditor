@@ -237,6 +237,10 @@ def _guestline_summary(summary_text: str) -> Optional[Tuple[Decimal, List[LineIt
     return total, extras, currency
 
 
+NA_SKIP = ("INFO", "ADD", "HIDE RATES", "SHOW RATES", "SHOW", "RATES", "BOOK DIRECT BENEFITS", "INCLUDES BREAKFAST",
+           "FREE PARKING", "... READ MORE", "READ MORE", "DISMISS")
+
+
 # ---------------------------------------------------------------- Net Affinity
 
 def parse_netaffinity(text: str, responses: List[Dict[str, Any]], nights: int,
@@ -249,14 +253,22 @@ def parse_netaffinity(text: str, responses: List[Dict[str, Any]], nights: int,
             label_total = True
             got = _amount_after_label(lines, i)
             if got:
+                # Room cards put the room name above the price label (sometimes with "ONLY n LEFT" between).
                 room = None
-                for j in range(i + 1, min(len(lines), i + 6)):
-                    if lines[j].upper() in ("INFO", "ADD", "HIDE RATES", "SHOW RATES", "SHOW", "RATES") or _amount_only(lines[j]):
+                for j in range(i - 1, max(-1, i - 4), -1):
+                    cand = lines[j]
+                    if re.search(r"only \d+ left", cand, re.I) or cand.upper() in NA_SKIP or _amount_only(cand):
                         continue
-                    if re.search(r"[A-Za-z]{3}", lines[j]) and not re.search(r"only \d+ left", lines[j], re.I):
-                        room = lines[j]
+                    if re.search(r"total price", cand, re.I):
                         break
+                    if len(cand) <= 80 and len(re.findall(r"[A-Za-z]", cand)) >= 3 and not re.search(r"[.!?]\s|read more", cand, re.I) \
+                            and not re.match(r"^\d{1,2} [A-Za-z]{3} \d{4}$", cand) and cand.lower() not in ("guests", "guest"):
+                        room = cand
+                    break
                 prices.append((got[0], got[1], room))
+    # Package header prices repeat the cheapest room price; prefer entries that have a room name.
+    if any(r for _, _, r in prices):
+        prices = [t for t in prices if t[2]] or prices
     if not prices:
         searches = _json(responses, "accommodationStaySearch")
         if NO_AVAIL_RE.search(text or "") or (searches and not _na_has_availability(searches)):

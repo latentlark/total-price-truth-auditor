@@ -60,8 +60,30 @@ def with_stay_params(url: str, engine_id: Optional[str], cfg: Config) -> str:
     return parts._replace(query=f"{parts.query}{sep}{add}").geturl()
 
 
-def _stay_fields(cfg: Config) -> Dict[str, Any]:
-    return {"checkInDate": cfg.check_in.isoformat() if cfg.check_in else None, "nights": cfg.nights, "adults": cfg.adults}
+def _stay_fields(cfg: Config, url: Optional[str] = None) -> Dict[str, Any]:
+    """Stay fields for a row. Dates already in the URL win over the input check-in date."""
+    check_in, nights = cfg.check_in, cfg.nights
+    if url:
+        try:
+            from urllib.parse import parse_qs
+            parts = urlsplit(url)
+            q = {k.lower(): v for k, v in parse_qs(parts.query).items()}
+            arr = next((q[k][0] for k in ("arrival", "arrive", "checkin", "check_in") if q.get(k)), None)
+            dep = next((q[k][0] for k in ("departure", "depart", "checkout", "check_out") if q.get(k)), None)
+            m = re.search(r"search/date/(\d{4}-\d{2}-\d{2})/(\d{4}-\d{2}-\d{2})", parts.fragment or "")
+            if m:
+                arr, dep = m.group(1), m.group(2)
+            if arr:
+                from datetime import date as _date
+                a = _date.fromisoformat(arr[:10])
+                check_in = a
+                if dep:
+                    n = (_date.fromisoformat(dep[:10]) - a).days
+                    if n >= 1:
+                        nights = n
+        except (ValueError, TypeError):
+            pass
+    return {"checkInDate": check_in.isoformat() if check_in else None, "nights": nights, "adults": cfg.adults}
 
 
 def _title_name(html: str) -> Optional[str]:
@@ -87,7 +109,7 @@ def _na_page_title(responses) -> Optional[str]:
 
 def _offer_row(offer, url: str, engine_id: Optional[str], cfg: Config, detected: Optional[List[str]] = None,
                country_hint: Optional[str] = None) -> Dict[str, Any]:
-    stay = _stay_fields(cfg)
+    stay = _stay_fields(cfg, url)
     currency = offer.currency or cfg.currency
     jurisdiction = audit.resolve_jurisdiction(cfg.jurisdiction, offer.country_hint or country_hint, currency, url)
     calc = audit.compute_audit(offer, jurisdiction, cfg.nights)
@@ -108,7 +130,7 @@ def _offer_row(offer, url: str, engine_id: Optional[str], cfg: Config, detected:
 async def browser_audit(url: str, engine_id: Optional[str], cfg: Config, renderer, timeout: float,
                         meta: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Render the booking results page read-only and audit the prices it shows. Always returns one row."""
-    stay = _stay_fields(cfg)
+    stay = _stay_fields(cfg, url)
     meta = meta or {}
     rr = await renderer.render(url, engine_id, check_in=cfg.check_in, nights=cfg.nights, adults=cfg.adults,
                                timeout=timeout)
@@ -160,7 +182,7 @@ async def browser_audit(url: str, engine_id: Optional[str], cfg: Config, rendere
 
 async def process_url(url: str, cfg: Config, fetch: Fetcher, timeout: float, renderer=None) -> Dict[str, Any]:
     """Audit one normalised URL. Returns one row. May raise only for programming errors (caller wraps)."""
-    stay = _stay_fields(cfg)
+    stay = _stay_fields(cfg, url)
     by_url = engines.detect_from_url(url)
     if by_url and not engines.ENGINES[by_url].supported:
         eng = engines.ENGINES[by_url]
